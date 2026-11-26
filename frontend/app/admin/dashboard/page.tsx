@@ -8,7 +8,6 @@ import Topbar from "@/components/admin/Topbar";
 import DashboardCore from "@/components/admin/DashboardCore";
 import PortfolioCMS from "@/components/admin/PortfolioCMS";
 import ProjectsManager from "@/components/admin/ProjectsManager";
-import SkillsStack from "@/components/admin/SkillsStack";
 import ExperienceLog from "@/components/admin/ExperienceLog";
 import ServicesEngine from "@/components/admin/ServicesEngine";
 import CaseStudyBuilder from "@/components/admin/CaseStudyBuilder";
@@ -24,7 +23,7 @@ import { ConfirmProvider } from "@/components/admin/ConfirmDialog";
 const POLL_MS = 15000; // re-fetch live data every 15s while the tab is visible
 const TAB_KEY = "mrp_admin_tab";
 const VALID_TABS: AdminTab[] = [
-  "dashboard", "cms", "projects", "skills", "experience",
+  "dashboard", "cms", "projects", "experience",
   "services", "casestudy", "blog", "testimonials", "clients", "crm", "meetings", "analytics", "settings",
 ];
 
@@ -71,9 +70,8 @@ export default function AdminDashboard() {
     inFlight.current = true;
     setRefreshing(true);
     try {
-      const [projects, skills, experience, services, casestudy, blog, testimonials, clients, unread, meetings] = await Promise.all([
+      const [projects, experience, services, casestudy, blog, testimonials, clients, unread, meetings] = await Promise.all([
         api.projects.list().then((r) => r.length).catch(() => 0),
-        api.skills.list().then((r) => r.length).catch(() => 0),
         api.experiences.list().then((r) => r.length).catch(() => 0),
         api.services.list().then((r) => r.length).catch(() => 0),
         api.caseStudies.list().then((r) => r.length).catch(() => 0),
@@ -86,7 +84,7 @@ export default function AdminDashboard() {
         ).catch(() => 0),
       ]);
       // The "Messages & Leads" badge shows the UNREAD count, not the total.
-      setBadges({ projects, skills, experience, services, casestudy, blog, testimonials, clients, crm: unread, meetings });
+      setBadges({ projects, experience, services, casestudy, blog, testimonials, clients, crm: unread, meetings });
       setLastUpdated(new Date());
     } finally {
       setRefreshing(false);
@@ -170,7 +168,6 @@ export default function AdminDashboard() {
             {tab === "dashboard" && <DashboardCore counts={counts} refreshSignal={tick} />}
             {tab === "cms" && <PortfolioCMS />}
             {tab === "projects" && <ProjectsManager onChanged={loadBadges} />}
-            {tab === "skills" && <SkillsStack onChanged={loadBadges} />}
             {tab === "experience" && <ExperienceLog onChanged={loadBadges} />}
             {tab === "services" && <ServicesEngine onChanged={loadBadges} />}
             {tab === "casestudy" && <CaseStudyBuilder onChanged={loadBadges} />}

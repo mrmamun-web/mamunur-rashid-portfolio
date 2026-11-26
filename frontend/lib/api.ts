@@ -11,7 +11,6 @@ import type {
   Project,
   Service,
   SiteSetting,
-  Skill,
   Testimonial,
   PortalDashboard,
   PortalClient,
@@ -247,15 +246,6 @@ export const api = {
       request<Project>(`/api/projects/${id}`, { method: "PUT", body: data, auth: true }),
     remove: (id: number) =>
       request<{ message: string }>(`/api/projects/${id}`, { method: "DELETE", auth: true }),
-  },
-  skills: {
-    list: () => request<Skill[]>("/api/skills/"),
-    create: (data: Partial<Skill>) =>
-      request<Skill>("/api/skills/", { method: "POST", body: data, auth: true }),
-    update: (id: number, data: Partial<Skill>) =>
-      request<Skill>(`/api/skills/${id}`, { method: "PUT", body: data, auth: true }),
-    remove: (id: number) =>
-      request<{ message: string }>(`/api/skills/${id}`, { method: "DELETE", auth: true }),
   },
   experiences: {
     list: () => request<Experience[]>("/api/experiences"),

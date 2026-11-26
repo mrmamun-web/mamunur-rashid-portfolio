@@ -7,7 +7,6 @@ import {
   LayoutDashboard,
   FileCode2,
   FolderKanban,
-  Wrench,
   Briefcase,
   Layers,
   FileText,
@@ -26,7 +25,6 @@ export type AdminTab =
   | "dashboard"
   | "cms"
   | "projects"
-  | "skills"
   | "experience"
   | "services"
   | "casestudy"
@@ -40,7 +38,6 @@ export type AdminTab =
 
 export interface NavBadges {
   projects?: number;
-  skills?: number;
   experience?: number;
   services?: number;
   casestudy?: number;
@@ -55,7 +52,6 @@ const NAV: { id: AdminTab; label: string; icon: any; badgeKey?: keyof NavBadges 
   { id: "dashboard", label: "Dashboard Core", icon: LayoutDashboard },
   { id: "cms", label: "Portfolio CMS", icon: FileCode2 },
   { id: "projects", label: "Projects Manager", icon: FolderKanban, badgeKey: "projects" },
-  { id: "skills", label: "Skills Stack", icon: Wrench, badgeKey: "skills" },
   { id: "experience", label: "Experience Log", icon: Briefcase, badgeKey: "experience" },
   { id: "services", label: "Services Engine", icon: Layers, badgeKey: "services" },
   { id: "casestudy", label: "Case Study Builder", icon: FileText, badgeKey: "casestudy" },
