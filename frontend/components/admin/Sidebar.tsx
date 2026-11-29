@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -6,7 +6,6 @@ import { useSettings } from "@/hooks/useSettings";
 import {
   LayoutDashboard,
   FileCode2,
-  FolderKanban,
   Briefcase,
   Layers,
   FileText,
@@ -24,7 +23,6 @@ import {
 export type AdminTab =
   | "dashboard"
   | "cms"
-  | "projects"
   | "experience"
   | "services"
   | "casestudy"
@@ -37,7 +35,6 @@ export type AdminTab =
   | "settings";
 
 export interface NavBadges {
-  projects?: number;
   experience?: number;
   services?: number;
   casestudy?: number;
@@ -51,7 +48,6 @@ export interface NavBadges {
 const NAV: { id: AdminTab; label: string; icon: any; badgeKey?: keyof NavBadges }[] = [
   { id: "dashboard", label: "Dashboard Core", icon: LayoutDashboard },
   { id: "cms", label: "Portfolio CMS", icon: FileCode2 },
-  { id: "projects", label: "Projects Manager", icon: FolderKanban, badgeKey: "projects" },
   { id: "experience", label: "Experience Log", icon: Briefcase, badgeKey: "experience" },
   { id: "services", label: "Services Engine", icon: Layers, badgeKey: "services" },
   { id: "casestudy", label: "Case Study Builder", icon: FileText, badgeKey: "casestudy" },
@@ -189,3 +185,5 @@ export default function Sidebar({
     </>
   );
 }
+
+

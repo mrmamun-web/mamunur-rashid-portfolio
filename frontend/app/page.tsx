@@ -1,41 +1,45 @@
-import Hero from "@/components/sections/Hero";
+﻿import Sidebar from "@/components/layout/Sidebar";
+import Brief from "@/components/sections/Brief";
 import About from "@/components/sections/About";
-import Skills from "@/components/sections/Skills";
-import Services from "@/components/sections/Services";
-import ValueCalculator from "@/components/sections/ValueCalculator";
 import Projects from "@/components/sections/Projects";
+import Engineering from "@/components/sections/Engineering";
+import TechnicalExpertise from "@/components/sections/technical-expertise";
 import Experience from "@/components/sections/Experience";
-import Testimonials from "@/components/sections/Testimonials";
 import Contact from "@/components/sections/Contact";
-import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="relative z-10">
-      <section id="home">
-        <Hero />
-      </section>
-      <section id="about">
-        <About />
-      </section>
-      <section id="skills">
-        <Skills />
-      </section>
-      <section id="services">
-        <Services />
-      </section>
-      <ValueCalculator />
-      <section id="projects">
-        <Projects />
-      </section>
-      <section id="experience">
-        <Experience />
-      </section>
-      <Testimonials />
-      <section id="contact">
-        <Contact />
-      </section>
-      <Footer />
-    </main>
+    <div className="portfolio-shell">
+      <Sidebar />
+
+      <main className="portfolio-content">
+        <Brief />
+
+        <section id="about">
+          <About />
+        </section>
+
+        <section id="projects">
+          <Projects />
+        </section>
+
+        <section id="engineering">
+          <Engineering />
+        </section>
+
+        <TechnicalExpertise />
+
+        <section id="experience">
+          <Experience />
+        </section>
+
+        <section id="contact">
+          <Contact />
+        </section>
+      </main>
+    </div>
   );
 }
+
+
+

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
@@ -7,7 +7,7 @@ import Sidebar, { AdminTab, NavBadges } from "@/components/admin/Sidebar";
 import Topbar from "@/components/admin/Topbar";
 import DashboardCore from "@/components/admin/DashboardCore";
 import PortfolioCMS from "@/components/admin/PortfolioCMS";
-import ProjectsManager from "@/components/admin/ProjectsManager";
+
 import ExperienceLog from "@/components/admin/ExperienceLog";
 import ServicesEngine from "@/components/admin/ServicesEngine";
 import CaseStudyBuilder from "@/components/admin/CaseStudyBuilder";
@@ -19,11 +19,12 @@ import MeetingsPanel from "@/components/admin/MeetingsPanel";
 import AnalyticsCenter from "@/components/admin/AnalyticsCenter";
 import SettingsPanel from "@/components/admin/SettingsPanel";
 import { ConfirmProvider } from "@/components/admin/ConfirmDialog";
+import { PROJECTS } from "@/data/projects";
 
 const POLL_MS = 15000; // re-fetch live data every 15s while the tab is visible
 const TAB_KEY = "mrp_admin_tab";
 const VALID_TABS: AdminTab[] = [
-  "dashboard", "cms", "projects", "experience",
+  "dashboard", "cms", "experience",
   "services", "casestudy", "blog", "testimonials", "clients", "crm", "meetings", "analytics", "settings",
 ];
 
@@ -70,8 +71,7 @@ export default function AdminDashboard() {
     inFlight.current = true;
     setRefreshing(true);
     try {
-      const [projects, experience, services, casestudy, blog, testimonials, clients, unread, meetings] = await Promise.all([
-        api.projects.list().then((r) => r.length).catch(() => 0),
+      const [experience, services, casestudy, blog, testimonials, clients, unread, meetings] = await Promise.all([
         api.experiences.list().then((r) => r.length).catch(() => 0),
         api.services.list().then((r) => r.length).catch(() => 0),
         api.caseStudies.list().then((r) => r.length).catch(() => 0),
@@ -84,7 +84,7 @@ export default function AdminDashboard() {
         ).catch(() => 0),
       ]);
       // The "Messages & Leads" badge shows the UNREAD count, not the total.
-      setBadges({ projects, experience, services, casestudy, blog, testimonials, clients, crm: unread, meetings });
+      setBadges({ experience, services, casestudy, blog, testimonials, clients, crm: unread, meetings });
       setLastUpdated(new Date());
     } finally {
       setRefreshing(false);
@@ -126,13 +126,13 @@ export default function AdminDashboard() {
   if (!ready || !authenticated) {
     return (
       <div className="h-screen w-screen flex items-center justify-center bg-[#050505] text-[#00FFC2]">
-        <p className="animate-pulse font-mono text-sm">Authenticating…</p>
+        <p className="animate-pulse font-mono text-sm">Authenticatingâ€¦</p>
       </div>
     );
   }
 
   const counts = {
-    projects: badges.projects ?? 0,
+    projects: PROJECTS.length,
     services: badges.services ?? 0,
     meetings: badges.meetings ?? 0,
   };
@@ -167,7 +167,7 @@ export default function AdminDashboard() {
           <div key={`${tab}-${refreshKey}`}>
             {tab === "dashboard" && <DashboardCore counts={counts} refreshSignal={tick} />}
             {tab === "cms" && <PortfolioCMS />}
-            {tab === "projects" && <ProjectsManager onChanged={loadBadges} />}
+
             {tab === "experience" && <ExperienceLog onChanged={loadBadges} />}
             {tab === "services" && <ServicesEngine onChanged={loadBadges} />}
             {tab === "casestudy" && <CaseStudyBuilder onChanged={loadBadges} />}
@@ -185,3 +185,5 @@ export default function AdminDashboard() {
     </ConfirmProvider>
   );
 }
+
+

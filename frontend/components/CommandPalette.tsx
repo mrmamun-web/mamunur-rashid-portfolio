@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -8,7 +8,7 @@ import {
   Home,
   User,
   Wrench,
-  Layers,
+  Blocks,
   FolderKanban,
   Briefcase,
   Mail,
@@ -25,7 +25,7 @@ interface Command {
   run: () => void;
 }
 
-/** ⌘K / Ctrl+K command palette to jump around the site. Additive overlay —
+/** âŒ˜K / Ctrl+K command palette to jump around the site. Additive overlay â€”
  *  does not alter any existing section. Hidden inside the admin area. */
 export default function CommandPalette() {
   const router = useRouter();
@@ -49,7 +49,7 @@ export default function CommandPalette() {
       { id: "home", label: "Home", hint: "Hero", icon: Home, run: () => go("home") },
       { id: "about", label: "About", hint: "Who I am", icon: User, run: () => go("about") },
       { id: "skills", label: "Skills", hint: "Tech stack", icon: Wrench, run: () => go("skills") },
-      { id: "services", label: "Services", hint: "What I build", icon: Layers, run: () => go("services") },
+      { id: "services", label: "Services", hint: "What I build", icon: Blocks, run: () => go("services") },
       { id: "projects", label: "Projects", hint: "Featured work", icon: FolderKanban, run: () => go("projects") },
       { id: "experience", label: "Experience", hint: "Career timeline", icon: Briefcase, run: () => go("experience") },
       { id: "contact", label: "Contact", hint: "Get in touch", icon: Mail, run: () => go("contact") },
@@ -132,7 +132,7 @@ export default function CommandPalette() {
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Jump to a section…"
+                placeholder="Jump to a sectionâ€¦"
                 className="flex-1 bg-transparent text-sm text-white placeholder:text-gray-500 focus:outline-none font-inter"
               />
               <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-gray-500">ESC</kbd>
@@ -163,7 +163,7 @@ export default function CommandPalette() {
             </div>
             <div className="px-4 py-2 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-gray-500">
               <span>MRP-OS Quick Nav</span>
-              <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 rounded bg-white/5 border border-white/10">⌘</kbd><kbd className="px-1 py-0.5 rounded bg-white/5 border border-white/10">K</kbd></span>
+              <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 rounded bg-white/5 border border-white/10">âŒ˜</kbd><kbd className="px-1 py-0.5 rounded bg-white/5 border border-white/10">K</kbd></span>
             </div>
           </motion.div>
         </motion.div>
@@ -171,3 +171,5 @@ export default function CommandPalette() {
     </AnimatePresence>
   );
 }
+
+

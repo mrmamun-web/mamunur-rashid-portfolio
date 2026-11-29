@@ -1,267 +1,230 @@
-"use client";
+﻿"use client";
 
-import { useState, useRef } from "react";
-import { motion, useScroll, useTransform, useMotionTemplate } from "framer-motion";
-import Image from "next/image";
-import StatCard from "@/components/ui/StatCard";
-import { ABOUT_CONTENT } from "@/lib/constants";
-import { useSettings } from "@/hooks/useSettings";
-import { Camera, Video } from "lucide-react";
-
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.15, delayChildren: 0.2 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
-  },
-};
+import { motion } from "framer-motion";
+const specs = [
+  { label: "Location", value: "Dhaka, Bangladesh" },
+  { label: "Experience", value: "2+ Years" },
+  { label: "Focus", value: "Web Applications & SaaS" },
+  { label: "Availability", value: "Open to opportunities" },
+];
 
 export default function About() {
-  const [activeTab, setActiveTab] = useState<"photo" | "video">("photo");
-  const { data: settings } = useSettings();
-
-  // Scroll-linked photo reveal: as the image scrolls up from the hero into
-  // view it eases from a soft desaturated state to the 100% original image —
-  // clean, crisp, no blur or contrast shift. Only grayscale + a gentle opacity
-  // animate, so the end state (grayscale 0, opacity 1) is the untouched photo.
-  const photoRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: photoRef,
-    offset: ["start end", "center center"],
-  });
-  const grayscale = useTransform(scrollYProgress, [0, 0.9, 1], [1, 0, 0]);
-  const photoOpacity = useTransform(scrollYProgress, [0, 1], [0.7, 1]);
-  const photoFilter = useMotionTemplate`grayscale(${grayscale})`;
-
-  // Live bio paragraphs from admin settings; fall back to static copy.
-  const paragraphs =
-    settings?.about_text?.trim()
-      ? settings.about_text
-          .split(/\n{2,}|\n/)
-          .map((p) => p.trim())
-          .filter(Boolean)
-      : ABOUT_CONTENT.paragraphs;
-
-  // All four stat counters are admin-controlled (Portfolio CMS → Stat Counters).
-  // Each falls back to the static default only when its setting is empty.
-  const s = settings;
-  const stats = [
-    { value: s?.years_experience?.trim()  || ABOUT_CONTENT.stats[0].value, label: ABOUT_CONTENT.stats[0].label },
-    { value: s?.projects_completed?.trim() || ABOUT_CONTENT.stats[1].value, label: ABOUT_CONTENT.stats[1].label },
-    { value: s?.happy_clients?.trim()      || ABOUT_CONTENT.stats[2].value, label: ABOUT_CONTENT.stats[2].label },
-    { value: s?.satisfaction?.trim()       || ABOUT_CONTENT.stats[3].value, label: ABOUT_CONTENT.stats[3].label },
-  ];
-
-  return (
+return (
     <section
-      id="about" data-theme="light"
-      className="snap-section relative flex items-center justify-center py-24 px-6 sm:px-10 lg:px-16 overflow-hidden bg-[var(--sec-bg)] select-none"
+      id="about"
+      data-theme="light"
+      className="relative w-full overflow-hidden bg-[#F7F3E7] px-6 py-14 text-[#111111] sm:px-10 sm:py-16 lg:px-16"
     >
-      {/* Background Radial Glow */}
-      <div
-        className="absolute inset-0 pointer-events-none z-0"
-        style={{
-          background:
-            "radial-gradient(circle at 80% 20%, rgba(0, 255, 194, 0.05), transparent 60%)",
-        }}
-      />
+      <div className="mx-auto w-full max-w-[1180px]">
 
-      {/* Main Container */}
-      <div className="max-w-7xl mx-auto w-full relative z-10">
-        {/* Section Header */}
+        {/* Section Label */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-16 text-center"
+          className="mb-2 flex items-center gap-4"
         >
-          <span className="text-xs sm:text-sm tracking-[0.2em] uppercase text-[var(--color-accent)] font-mono font-semibold">
-            About Me
-          </span>
-          <h2 className="mt-3 text-xl sm:text-2xl md:text-3xl font-bold text-glow text-[var(--color-text-primary)] leading-tight font-space-grotesk">
-            Turning Complex Problems Into
-            <br className="block sm:hidden" />
-            <span className="bg-gradient-to-r from-[var(--color-accent)] via-cyan-400 to-blue-500 bg-clip-text text-transparent">
-              {" "}Scalable Software
-            </span>
-          </h2>
+        
         </motion.div>
 
-        {/* Dynamic Grid Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          
-          {/* Left Column: Framed Profile Media (Image & Video Switcher) */}
+        {/* Main Heading */}
+        <motion.h2
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="mb-8 font-space-grotesk text-[clamp(30px,4.8vw,56px)] font-bold leading-[0.95] tracking-[-0.065em]"
+        >
+          A little about <span className="relative inline-block pb-2 text-[#B4532A] italic">
+              me.
+              <svg
+                className="absolute -bottom-1 left-0 w-full"
+                viewBox="0 0 120 12"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 8 C35 1 78 2 117 7"
+                  stroke="#B4532A"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+        </motion.h2>
+
+        {/* Two Column Layout */}
+        <div className="grid grid-cols-1 items-center gap-12 min-[900px]:grid-cols-[5fr_6fr] min-[900px]:gap-[72px]">
+
+          {/* Left: Biography */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, x: -25 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-5 flex flex-col items-center justify-center gap-4"
+            className="min-w-0"
           >
-            {/* 🎛️ TAB TOGGLE BUTTONS */}
-            <div className="flex items-center gap-2 p-1.5 rounded-full bg-[#0d1117] border border-white/10 shadow-lg">
-              <button
-                onClick={() => setActiveTab("photo")}
-                type="button"
-                className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-medium transition-all duration-300 cursor-pointer ${
-                  activeTab === "photo"
-                    ? "bg-[var(--color-accent)] text-black font-semibold shadow-[0_0_15px_rgba(0,255,194,0.4)]"
-                    : "text-[var(--txt-2)] hover:text-white"
-                }`}
-              >
-                <Camera className="w-3.5 h-3.5" />
-                Photo Profile
-              </button>
-              
-              <button
-                onClick={() => setActiveTab("video")}
-                type="button"
-                className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-medium transition-all duration-300 cursor-pointer ${
-                  activeTab === "video"
-                    ? "bg-[var(--color-accent)] text-black font-semibold shadow-[0_0_15px_rgba(0,255,194,0.4)]"
-                    : "text-[var(--txt-2)] hover:text-white"
-                }`}
-              >
-                <Video className="w-3.5 h-3.5" />
-                Watch Intro
-              </button>
+            <div className="overflow-hidden rounded-xl border border-[#B4532A]/25 bg-[#F2EBD5] p-5 font-mono text-[13px] leading-[1.9] sm:p-6 sm:text-sm">
+              <div className="mb-3 flex items-center justify-between border-b border-[#B4532A]/20 pb-3">
+                <span className="text-[#B4532A]">mamun.dev</span>
+                <span className="text-xs text-[#777]">profile.ts</span>
+              </div>
+              <pre className="whitespace-pre-wrap text-[#333]">{`const engineer = {
+  name: "Mamunur Rashid",
+  role: "Software Engineer",
+  focus: "Web Applications & SaaS",
+  stack: ["Laravel", "Next.js", "PostgreSQL"],
+};`}</pre>
             </div>
 
-            {/* MEDIA DISPLAY CONTAINER */}
-            <div ref={photoRef} className="relative w-full max-w-md h-[400px] sm:h-[480px] lg:h-[460px] group">
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-[var(--color-accent)] to-cyan-500 blur-2xl opacity-20 group-hover:opacity-35 transition-opacity duration-500 pointer-events-none" />
+            <div className="mt-7">
+              {specs.map((spec) => (
+                <div
+                  key={spec.label}
+                  className="grid min-h-[40px] grid-cols-[0.85fr_1.15fr] items-center gap-3 border-b border-dashed border-[#111111]/25 py-2 text-sm sm:text-[15px]"
+                >
+                  <span className="font-semibold">{spec.label}</span>
+                  <span className="text-[#444444]">{spec.value}</span>
+                </div>
+              ))}
+            </div>
 
-              <div className="relative w-full h-full rounded-3xl p-2 bg-white/5 border border-white/10 backdrop-blur-md shadow-2xl overflow-hidden">
-                
-                {/* PHOTO VIEW */}
-                {activeTab === "photo" && (
-                  <div className="relative w-full h-full rounded-2xl overflow-hidden">
-                    <motion.div
-                      style={{ filter: photoFilter, opacity: photoOpacity, willChange: "filter, opacity" }}
-                      className="absolute inset-0"
-                    >
-                      <Image
-                        src={settings?.profile_image_url?.trim() || "/Profile-Picture.png"}
-                        alt="Mamunur Rashid"
-                        fill
-                        priority
-                        unoptimized
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        className="object-cover rounded-2xl"
-                      />
-                    </motion.div>
-                    
-                    {/* Floating Badge */}
-                    <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-black/70 border border-white/10 backdrop-blur-md flex items-center justify-between text-xs font-mono z-10">
-                      <span className="text-white font-medium">Full Stack Tech Lead</span>
-                      <span className="flex items-center gap-2 text-[var(--color-accent)] font-semibold">
-                        <span className="relative flex h-2 w-2">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--color-accent)] opacity-75"></span>
-                          <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--color-accent)]"></span>
-                        </span>
-                        Available Worldwide
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                {/* VIDEO VIEW */}
-                {activeTab === "video" && (
-                  <div className="relative w-full h-full rounded-2xl bg-black overflow-hidden flex items-center justify-center border border-white/5">
-                    <iframe
-                      src="https://www.youtube.com/embed/L_LUpnjgPso"
-                      title="Mamunur Rashid Video Intro"
-                      className="w-full h-full border-0 rounded-2xl"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                )}
-
-              </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <a
+                href="#contact"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#B4532A] px-7 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#8F3F20] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B4532A]"
+              >
+                Let's Work Together <span className="ml-1 text-lg">?</span>
+              </a>
+              <a
+                href="/resume"
+                className="inline-flex min-h-[44px] items-center border-b border-[#111111] py-2 text-sm font-medium text-[#111111] transition-colors hover:border-[#B4532A] hover:text-[#B4532A]"
+              >
+                View Resume
+              </a>
             </div>
           </motion.div>
 
-          {/* Right Column: Bio Paragraphs + Developer Code Terminal */}
-          <div className="lg:col-span-7 space-y-6">
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="space-y-4 font-inter"
+          {/* Right: Engineering Diagram */}
+          <motion.div
+            initial={{ opacity: 0, x: 25 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="mx-auto w-full min-w-0 max-w-[540px]"
+          >
+            <svg
+              viewBox="0 0 640 460"
+              className="h-auto w-full overflow-visible"
+              role="img"
+              aria-labelledby="engineering-title engineering-desc"
             >
-              {paragraphs.map((para, i) => (
-                <motion.p
-                  key={i}
-                  variants={itemVariants}
-                  className="text-[var(--color-text-secondary)] leading-relaxed text-sm sm:text-base md:text-lg"
-                >
-                  {para}
-                </motion.p>
-              ))}
-            </motion.div>
+              <title id="engineering-title">
+                My engineering philosophy
+              </title>
+              <desc id="engineering-desc">
+                Software engineering connects building scalable systems,
+                solving real problems, continuous learning and creating impact.
+              </desc>
 
-            {/* Developer IDE Code Block */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="rounded-2xl border border-[var(--color-border)] bg-[#0d1117] p-5 sm:p-6 shadow-2xl font-mono text-xs sm:text-sm relative overflow-hidden group"
-            >
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
-                <div className="flex gap-2">
-                  <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
-                  <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block" />
-                  <span className="w-3 h-3 rounded-full bg-green-500/80 inline-block" />
-                </div>
-                <span className="text-gray-500 text-xs">engineer.config.ts</span>
-              </div>
+              {/* Connection Lines */}
+              <g
+                stroke="#B4532A"
+                strokeWidth="2"
+                strokeDasharray="8 8"
+                opacity="0.75"
+              >
+                <path d="M195 102 L270 182" />
+                <path d="M445 102 L370 182" />
+                <path d="M195 358 L270 268" />
+                <path d="M445 358 L370 268" />
+              </g>
 
-              <pre className="text-[var(--txt-2)] whitespace-pre-wrap leading-relaxed overflow-x-auto">
-{`const engineer = {
-  name: "Mamunur Rashid",
-  role: "Full Stack Engineer",
-  stack: ["Laravel", "Next.js", "PostgreSQL", "Docker"],
-  focus: "SaaS & Multi-Tenant Systems Architecture",
-  location: "Worldwide (Remote)",
-  available: true,
-};`}
-              </pre>
-            </motion.div>
-          </div>
+              {/* Top Left Node */}
+              <rect
+                x="30" y="38" width="165" height="64" rx="14"
+                fill="#F8F1E5" stroke="#B4532A" strokeWidth="2"
+              />
+              <text
+                x="112" y="62" textAnchor="middle"
+                fill="#111111" fontSize="13" fontWeight="500"
+              >
+                <tspan x="110">Build</tspan>
+                <tspan x="112" dy="18">Scalable Systems</tspan>
+              </text>
 
+              {/* Top Right Node */}
+              <rect
+                x="445" y="38" width="165" height="64" rx="14"
+                fill="#F8F1E5" stroke="#B4532A" strokeWidth="2"
+              />
+              <text
+                x="527" y="62" textAnchor="middle"
+                fill="#111111" fontSize="15" fontWeight="500"
+              >
+                <tspan x="530">Solve Real</tspan>
+                <tspan x="527" dy="18">Problems</tspan>
+              </text>
+
+              {/* Bottom Left Node */}
+              <rect
+                x="30" y="358" width="165" height="64" rx="14"
+                fill="#F8F1E5" stroke="#B4532A" strokeWidth="2"
+              />
+              <text
+                x="112" y="384" textAnchor="middle"
+                fill="#111111" fontSize="15" fontWeight="500"
+              >
+                <tspan x="110">Keep Learning</tspan>
+                <tspan x="112" dy="18">Always</tspan>
+              </text>
+
+              {/* Bottom Right Node */}
+              <rect
+                x="445" y="358" width="165" height="64" rx="14"
+                fill="#F8F1E5" stroke="#B4532A" strokeWidth="2"
+              />
+              <text
+                x="527" y="384" textAnchor="middle"
+                fill="#111111" fontSize="15" fontWeight="500"
+              >
+                <tspan x="530">Create</tspan>
+                <tspan x="527" dy="18">Impact</tspan>
+              </text>
+
+              {/* Center Node */}
+              <rect
+                x="235" y="182" width="170" height="86" rx="20"
+                fill="#B4532A"
+              />
+              <text
+                x="320" y="220" textAnchor="middle"
+                fill="#FFFFFF" fontSize="20" fontWeight="700"
+              >
+                <tspan x="320">Software</tspan>
+                <tspan x="320" dy="25">Engineer</tspan>
+              </text>
+            </svg>
+
+            <p className="mt-3 text-center text-sm italic tracking-wide text-[#666666]">
+              Turning ideas into meaningful impact.
+            </p>
+          </motion.div>
         </div>
+      </div>
 
-        {/* Bottom Section: Stat Cards Grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6"
-        >
-          {stats.map((stat, i) => (
-            <StatCard
-              key={stat.label}
-              value={stat.value}
-              label={stat.label}
-              delay={i * 0.1}
-            />
-          ))}
-        </motion.div>
-
+      {/* Bottom Ticker */}
+      <div className="relative mt-16 flex h-[64px] w-[120%] -translate-x-[8%] rotate-[-2deg] items-center justify-center bg-[#B4532A] sm:mt-20">
+        <p className="whitespace-nowrap text-center text-[11px] font-semibold uppercase tracking-[0.35em] text-[#FFF8EF] sm:text-sm sm:tracking-[0.55em]">
+          BUILD&nbsp; • &nbsp;INNOVATE&nbsp; • &nbsp;GROW&nbsp; • &nbsp;CREATE&nbsp; • &nbsp;BUILD&nbsp; • &nbsp;INNOVATE&nbsp; • &nbsp;GROW
+        </p>
       </div>
     </section>
   );
 }
+
+
+
+
+

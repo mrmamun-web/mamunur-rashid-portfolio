@@ -1,44 +1,75 @@
-'use client';
 
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, MessageSquare, Globe, Send, Check, Copy, Terminal, ExternalLink, Sparkles, CalendarClock } from 'lucide-react';
-import { api } from '@/lib/api';
-import { useSettings } from '@/hooks/useSettings';
+"use client";
+
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Mail,
+  MessageSquare,
+  Globe,
+  Send,
+  Check,
+  Copy,
+  CalendarClock,
+  ExternalLink,
+  Sparkles,
+  MapPin,
+} from "lucide-react";
+import { api } from "@/lib/api";
+import { useSettings } from "@/hooks/useSettings";
+
+const PRIMARY = "#171717";
+const SECONDARY = "#B4532A";
+const IVORY = "#171717";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
   });
 
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [status, setStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [status, setStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
+
   const { data: settings } = useSettings();
 
-  // Google Calendar appointment link (auto-adds a Google Meet per booking).
-  // Editable from admin → Portfolio CMS "Meeting / Booking URL"; falls back to
-  // this default so the button always works even before the CMS value is set.
   const DEFAULT_MEETING_URL =
-    'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1BoiiiiIA5Oo22YNFCmFPMHCes4DDo3IATKgLs43xvKX72cWk1MJkpA0Sj-dDwYpJckYI70L-q';
-  const meetingUrl = settings?.calendly_url?.trim() || DEFAULT_MEETING_URL;
+    "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1BoiiiiIA5Oo22YNFCmFPMHCes4DDo3IATKgLs43xvKX72cWk1MJkpA0Sj-dDwYpJckYI70L-q";
 
-  // Contact details are admin-controlled (Portfolio CMS / Settings), with fallbacks.
-  const contactEmail = settings?.email?.trim() || 'mrmamun.web@gmail.com';
-  const contactPhone = settings?.phone?.trim() || '+880 1978529953';
-  const whatsappNumber = contactPhone.replace(/[^0-9]/g, '');
+  const meetingUrl =
+    settings?.calendly_url?.trim() || DEFAULT_MEETING_URL;
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  const contactEmail =
+    settings?.email?.trim() || "mrmamun.web@gmail.com";
+
+  const contactPhone =
+    settings?.phone?.trim() || "+880 1978529953";
+
+  const whatsappNumber = contactPhone.replace(/[^0-9]/g, "");
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
   };
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(contactEmail);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactEmail);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      console.error("Unable to copy email.");
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -50,116 +81,171 @@ export default function Contact() {
       await api.contact.send({
         name: formData.name,
         email: formData.email,
-        subject: formData.subject || 'Portfolio Contact Inquiry',
+        subject: formData.subject || "Portfolio Contact Inquiry",
         message: formData.message,
       });
 
       setStatus({
-        type: 'success',
-        message: 'Message dispatched successfully! I will respond within 24 hours.',
+        type: "success",
+        message:
+          "Message sent successfully! I will respond within 24 hours.",
       });
 
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch (err) {
-      console.error("Contact Form Error:", err);
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Contact Form Error:", error);
+
       setStatus({
-        type: 'error',
-        message: 'Failed to deliver message. Please reach out directly via Email or WhatsApp.',
+        type: "error",
+        message:
+          "Unable to send your message. Please contact me directly via Email or WhatsApp.",
       });
     } finally {
       setLoading(false);
     }
   };
 
+  const inputClass =
+    "w-full rounded-xl border border-[#171717]/10 bg-[#F1E8D5] px-4 py-3 text-sm text-[#171717] outline-none transition-all duration-300 placeholder:text-[#171717]/40 focus:border-[#B4532A] focus:bg-[#F1E8D5] focus:ring-2 focus:ring-[#B4532A]/10";
+
   return (
     <section
-      id="contact" data-theme="dark"
-      className="min-h-screen w-full py-24 px-6 sm:px-10 lg:px-16 flex flex-col justify-center items-center bg-[var(--sec-bg)] text-[var(--txt)] snap-start relative overflow-hidden select-none"
+      id="contact"
+      data-theme="dark"
+      className="relative w-full overflow-hidden bg-[#F6F2E7] px-6 pt-8 pb-10 text-[#171717] sm:px-10 sm:pt-10 sm:pb-10 lg:px-16 lg:pt-12 lg:pb-11"
     >
-      <div className="absolute top-1/3 left-1/4 w-[450px] h-[450px] bg-[var(--color-accent)]/5 blur-[160px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-1/3 right-1/4 w-[400px] h-[400px] bg-cyan-500/5 blur-[150px] rounded-full pointer-events-none" />
+      {/* Background Decoration */}
+      <div
+        className="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full blur-[150px]"
+        style={{ backgroundColor: `${SECONDARY}18` }}
+      />
 
-      <div className="max-w-7xl w-full z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div
+        className="pointer-events-none absolute -bottom-40 -left-32 h-[400px] w-[400px] rounded-full blur-[150px]"
+        style={{ backgroundColor: `${SECONDARY}12` }}
+      />
 
-        {/* Left Side: Tech Contact HUD */}
-        <div className="lg:col-span-6 space-y-8">
+      {/* Decorative Grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.035]"
+        style={{
+          backgroundImage: `radial-gradient(${IVORY} 1px, transparent 1px)`,
+          backgroundSize: "28px 28px",
+        }}
+      />
+
+      <div className="relative z-10 mx-auto grid w-full max-w-[1250px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+
+        {/* LEFT SIDE */}
+        <div className="space-y-6 lg:col-span-6">
+
+          {/* Section Label */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="flex w-fit mx-auto lg:mx-0 items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/20 text-[var(--color-accent)] text-xs font-mono"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.5 }}
+            className="flex w-fit items-center gap-2 rounded-full border border-[#B4532A]/30 bg-[#B4532A]/10 px-4 py-2 font-mono text-[11px] tracking-wider text-[#D98A62]"
           >
-            <Terminal className="w-3.5 h-3.5" />
-            <span>INITIATE_COMMUNICATION.LOG</span>
-            <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] animate-pulse ml-1" />
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#B4532A]" />
+            LET'S CONNECT
           </motion.div>
 
+          {/* Heading */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-center lg:text-left"
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight font-space-grotesk leading-[1.15]">
-              Let&apos;s Build <br />
-              <span className="text-[var(--color-accent)] text-glow">Scalable Systems</span> Together.
+            <h2 className="font-space-grotesk text-4xl font-bold leading-[1.08] tracking-tight text-[#171717] sm:text-5xl lg:text-[56px]">
+              Let's Build
+              <span className="mt-1 block text-[#B4532A]">
+                Scalable Systems
+              </span>
+              Together.
             </h2>
-            <p className="text-[var(--txt-2)] mt-4 text-sm sm:text-base font-inter leading-relaxed max-w-lg mx-auto lg:mx-0">
-              Have an enterprise architecture challenge, SaaS project in mind, or looking to hire a dedicated full-stack tech lead? Send a message or query directly.
+
+            <p className="mt-5 max-w-lg text-sm leading-7 text-[#171717]/65 sm:text-base">
+              Have an idea, a project, or need expert guidance?
+              I'm here to help. Let's turn your vision into
+              reliable, meaningful software.
             </p>
+
+            <div className="mt-5 h-[3px] w-20 rounded-full bg-[#B4532A]" />
           </motion.div>
 
+          {/* Availability */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 flex items-center gap-3 text-xs font-mono text-[var(--txt-2)] w-fit"
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="flex w-fit items-center gap-3 rounded-full border border-[#B4532A]/25 bg-[#F1E8D5] px-4 py-3"
           >
             <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--color-accent)] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--color-accent)]"></span>
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B4532A] opacity-50" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#B4532A]" />
             </span>
-            <span>Available for Worldwide Remote Projects & Contracts</span>
+
+            <span className="text-xs font-medium text-[#171717]/85 sm:text-sm">
+              Available for Worldwide Remote Projects
+            </span>
           </motion.div>
 
-          {/* Schedule a Meeting — opens the Google booking page (Google Meet) in a new tab */}
-          <motion.a
-            href={meetingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[var(--color-accent)] text-black text-sm font-semibold font-space-grotesk transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,255,194,0.4)] hover:scale-[1.02] w-fit"
-          >
-            <CalendarClock className="w-4 h-4" />
-            <span>Schedule a Meeting</span>
-            <ExternalLink className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100" />
-          </motion.a>
-          <p className="text-[11px] font-mono text-[var(--txt-2)] -mt-2">
-            Book a 30-min call · Google Meet link added automatically
-          </p>
-
+          {/* Meeting CTA */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="space-y-4 font-inter"
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="flex flex-wrap items-center gap-5"
           >
-            <div className="group relative p-4 rounded-2xl bg-[var(--panel)] border border-[var(--bd)] hover:border-[var(--color-accent)]/40 transition-all duration-300 flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/20 flex items-center justify-center text-[var(--color-accent)] group-hover:scale-105 transition-transform duration-300">
-                  <Mail className="w-5 h-5" />
+            <a
+              href={meetingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-[#B4532A] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#963F20] hover:shadow-[0_8px_25px_rgba(180,83,42,0.25)]"
+            >
+              <CalendarClock className="h-4 w-4" />
+              Schedule a Meeting
+              <ExternalLink className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            </a>
+
+            <span className="text-xs text-[#171717]/50">
+              Book a 30-min call · Google Meet
+            </span>
+          </motion.div>
+
+          {/* Contact Information */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+          >
+
+            {/* Email */}
+            <div className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[#171717]/10 bg-[#F1E8D5] p-3 transition-all duration-300 hover:border-[#B4532A]/50 hover:bg-[#B4532A]/[0.06]">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#B4532A]/15 text-[#D98A62]">
+                  <Mail className="h-5 w-5" />
                 </div>
-                <div>
-                  <p className="text-xs font-mono text-[var(--txt-2)]">DIRECT EMAIL</p>
+
+                <div className="min-w-0">
+                  <p className="mb-1 font-mono text-[10px] text-[#171717]/45">
+                    EMAIL
+                  </p>
                   <a
                     href={`mailto:${contactEmail}`}
-                    className="text-sm font-semibold text-[var(--txt)] hover:text-[var(--color-accent)] transition-colors cursor-pointer break-all"
+                    className="block whitespace-nowrap text-[11px] font-semibold text-[#171717] transition-colors hover:text-[#D98A62]"
                   >
                     {contactEmail}
                   </a>
@@ -167,168 +253,240 @@ export default function Contact() {
               </div>
 
               <button
-                onClick={handleCopyEmail}
                 type="button"
-                className="p-2.5 rounded-xl bg-white/5 border border-[var(--bd)] hover:border-[var(--color-accent)]/50 text-[var(--txt-2)] hover:text-[var(--color-accent)] transition-all cursor-pointer"
-                title="Copy Email"
+                onClick={handleCopyEmail}
+                title="Copy email"
+                className="shrink-0 rounded-lg p-2 text-[#171717]/50 transition-colors hover:bg-[#B4532A]/15 hover:text-[#D98A62]"
               >
-                {copied ? <Check className="w-4 h-4 text-[var(--color-accent)]" /> : <Copy className="w-4 h-4" />}
+                {copied ? (
+                  <Check className="h-4 w-4 text-[#D98A62]" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
               </button>
             </div>
 
+            {/* WhatsApp */}
             <a
               href={`https://wa.me/${whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group p-4 rounded-2xl bg-[var(--panel)] border border-[var(--bd)] hover:border-[var(--color-accent)]/40 transition-all duration-300 flex items-center justify-between cursor-pointer block"
+              className="group flex min-w-0 items-center gap-3 rounded-xl border border-[#171717]/10 bg-[#F1E8D5] p-3 transition-all duration-300 hover:border-[#B4532A]/50 hover:bg-[#B4532A]/[0.06]"
             >
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/20 flex items-center justify-center text-[var(--color-accent)] group-hover:scale-105 transition-transform duration-300">
-                  <MessageSquare className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-mono text-[var(--txt-2)]">INSTANT MESSAGING</p>
-                  <p className="text-sm font-semibold text-[var(--txt)] group-hover:text-[var(--color-accent)] transition-colors">
-                    {contactPhone}
-                  </p>
-                </div>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#B4532A]/15 text-[#D98A62]">
+                <MessageSquare className="h-5 w-5" />
               </div>
-              <div className="p-2.5 rounded-xl bg-white/5 border border-[var(--bd)] group-hover:border-[var(--color-accent)]/50 text-[var(--txt-2)] group-hover:text-[var(--color-accent)] transition-all">
-                <ExternalLink className="w-4 h-4" />
+
+              <div className="min-w-0">
+                <p className="mb-1 font-mono text-[10px] text-[#171717]/45">
+                  WHATSAPP
+                </p>
+                <p className="text-xs font-semibold text-[#171717] transition-colors group-hover:text-[#D98A62]">
+                  {contactPhone}
+                </p>
               </div>
             </a>
 
-            <div className="p-4 rounded-2xl bg-[var(--panel)] border border-[var(--bd)] flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-white/5 border border-[var(--bd)] flex items-center justify-center text-[var(--color-accent)]">
-                <Globe className="w-5 h-5" />
+            {/* Location */}
+            <div className="flex items-center gap-3 rounded-xl border border-[#171717]/10 bg-[#F1E8D5] p-3 transition-all duration-300 hover:border-[#B4532A]/50 hover:bg-[#B4532A]/[0.06]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#B4532A]/15 text-[#D98A62]">
+                <MapPin className="h-5 w-5" />
               </div>
+
               <div>
-                <p className="text-xs font-mono text-[var(--txt-2)]">AVAILABILITY & LOCATION</p>
-                <p className="text-sm font-semibold text-[var(--txt)]">
-                  Worldwide Remote <span className="text-[var(--txt-2)] font-normal">• Multi-Timezone Flexible</span>
+                <p className="mb-1 font-mono text-[10px] text-[#171717]/45">
+                  LOCATION
+                </p>
+                <p className="text-xs font-semibold text-[#171717]">
+                  Dhaka, Bangladesh
+                </p>
+              </div>
+            </div>
+
+            {/* Remote Availability */}
+            <div className="flex items-center gap-3 rounded-xl border border-[#171717]/10 bg-[#F1E8D5] p-3 transition-all duration-300 hover:border-[#B4532A]/50 hover:bg-[#B4532A]/[0.06]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#B4532A]/15 text-[#D98A62]">
+                <Globe className="h-5 w-5" />
+              </div>
+
+              <div>
+                <p className="mb-1 font-mono text-[10px] text-[#171717]/45">
+                  WORK MODE
+                </p>
+                <p className="text-xs font-semibold text-[#171717]">
+                  Worldwide Remote
                 </p>
               </div>
             </div>
           </motion.div>
         </div>
 
-        {/* Right Side: Form Panel */}
+        {/* RIGHT SIDE - CONTACT FORM */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="lg:col-span-6 bg-[var(--panel-4)] border border-[var(--bd)] rounded-3xl p-6 sm:p-8 relative shadow-2xl overflow-hidden group"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.65 }}
+          className="relative overflow-hidden rounded-2xl border border-[#B4532A]/25 bg-[#F2EBD5] p-5 shadow-2xl shadow-black/30 sm:p-7 lg:col-span-6"
         >
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--color-accent)]/40 to-transparent" />
+          {/* Top Accent */}
+          <div className="absolute left-0 top-0 h-[3px] w-full bg-gradient-to-r from-transparent via-[#B4532A] to-transparent" />
 
-          <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/5">
-            <div className="flex items-center gap-2 text-xs font-mono text-[var(--txt-2)]">
-              <Sparkles className="w-4 h-4 text-[var(--color-accent)]" />
-              <span>SEND_DIRECT_DISPATCH</span>
+          {/* Form Header */}
+          <div className="mb-6 flex items-center justify-between border-b border-[#171717]/10 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#B4532A]/15 text-[#D98A62]">
+                <Sparkles className="h-5 w-5" />
+              </div>
+
+              <div>
+                <h3 className="font-space-grotesk text-lg font-bold text-[#171717]">
+                  Send a Message
+                </h3>
+                <p className="font-mono text-[10px] text-[#171717]/40">
+                  DIRECT PROJECT INQUIRY
+                </p>
+              </div>
             </div>
-            <span className="text-[10px] font-mono text-[var(--txt-2)] uppercase">Global Endpoint</span>
+
+            <div className="flex items-center gap-2 text-xs text-[#171717]/55">
+              <span className="h-2 w-2 rounded-full bg-[#B4532A]" />
+              Online
+            </div>
           </div>
 
+          {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
+
+            {/* Name */}
             <div>
-              <label className="block text-xs font-mono text-[var(--txt-2)] mb-1.5">YOUR NAME</label>
+              <label
+                htmlFor="contact-name"
+                className="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-[#171717]/70"
+              >
+                Your Name
+              </label>
+
               <input
+                id="contact-name"
                 type="text"
                 name="name"
                 required
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="John Doe"
-                className="w-full bg-[var(--input)] border border-[var(--bd)] focus:border-[var(--color-accent)] focus:bg-[var(--input-focus)] rounded-xl px-4 py-3 text-sm text-[var(--txt)] focus:outline-none transition-all placeholder:text-[var(--txt-2)] font-inter"
+                className={inputClass}
               />
             </div>
 
+            {/* Email */}
             <div>
-              <label className="block text-xs font-mono text-[var(--txt-2)] mb-1.5">YOUR EMAIL</label>
+              <label
+                htmlFor="contact-email"
+                className="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-[#171717]/70"
+              >
+                Your Email
+              </label>
+
               <input
+                id="contact-email"
                 type="email"
                 name="email"
                 required
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="john@example.com"
-                className="w-full bg-[var(--input)] border border-[var(--bd)] focus:border-[var(--color-accent)] focus:bg-[var(--input-focus)] rounded-xl px-4 py-3 text-sm text-[var(--txt)] focus:outline-none transition-all placeholder:text-[var(--txt-2)] font-inter"
+                className={inputClass}
               />
             </div>
 
+            {/* Subject */}
             <div>
-              <label className="block text-xs font-mono text-[var(--txt-2)] mb-1.5">SUBJECT</label>
+              <label
+                htmlFor="contact-subject"
+                className="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-[#171717]/70"
+              >
+                Subject
+              </label>
+
               <input
+                id="contact-subject"
                 type="text"
                 name="subject"
                 required
                 value={formData.subject}
                 onChange={handleChange}
-                placeholder="SaaS Platform Architecture / Work Inquiry"
-                className="w-full bg-[var(--input)] border border-[var(--bd)] focus:border-[var(--color-accent)] focus:bg-[var(--input-focus)] rounded-xl px-4 py-3 text-sm text-[var(--txt)] focus:outline-none transition-all placeholder:text-[var(--txt-2)] font-inter"
+                placeholder="Project Inquiry / Collaboration"
+                className={inputClass}
               />
             </div>
 
+            {/* Message */}
             <div>
-              <label className="block text-xs font-mono text-[var(--txt-2)] mb-1.5">MESSAGE</label>
+              <label
+                htmlFor="contact-message"
+                className="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-[#171717]/70"
+              >
+                Message
+              </label>
+
               <textarea
+                id="contact-message"
                 name="message"
                 required
                 rows={4}
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Details about your system scope, timeline, or position..."
-                className="w-full bg-[var(--input)] border border-[var(--bd)] focus:border-[var(--color-accent)] focus:bg-[var(--input-focus)] rounded-xl px-4 py-3 text-sm text-[var(--txt)] focus:outline-none transition-all resize-none placeholder:text-[var(--txt-2)] font-inter"
+                placeholder="Tell me about your project, requirements, or ideas..."
+                className={`${inputClass} min-h-[115px] resize-y`}
               />
             </div>
 
+            {/* Submission Status */}
             {status && (
               <motion.div
                 initial={{ opacity: 0, y: -5 }}
                 animate={{ opacity: 1, y: 0 }}
-                className={`p-3.5 rounded-xl text-xs font-mono ${
-                  status.type === 'success'
-                    ? 'bg-[var(--color-accent)]/10 text-[var(--color-accent)] border border-[var(--color-accent)]/30'
-                    : 'bg-red-500/10 text-red-400 border border-red-500/30'
+                className={`rounded-xl border p-3.5 text-xs leading-5 ${
+                  status.type === "success"
+                    ? "border-[#B4532A]/40 bg-[#B4532A]/10 text-[#171717]"
+                    : "border-red-500/30 bg-red-500/10 text-red-300"
                 }`}
+                role="status"
+                aria-live="polite"
               >
                 {status.message}
               </motion.div>
             )}
 
+            {/* Submit Button */}
             <button
               type="submit"
               disabled={loading}
-              className="group relative w-full h-12 rounded-xl border border-[var(--color-accent)]/40 bg-transparent overflow-hidden transition-all duration-300 hover:border-[var(--color-accent)] hover:shadow-[0_0_20px_rgba(0,255,194,0.3)] disabled:opacity-50 disabled:cursor-not-allowed mt-2 cursor-pointer"
+              className="group relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#B4532A] px-5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#963F20] hover:shadow-[0_8px_25px_rgba(180,83,42,0.25)] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <span
-                className={`absolute inset-0 w-full h-full bg-[var(--color-accent)] pointer-events-none transition-transform duration-500 ease-out ${
-                  loading ? 'translate-y-0' : 'translate-y-[102%] group-hover:translate-y-0'
-                }`}
-              />
-
-              <span
-                className={`relative z-10 w-full h-full flex items-center justify-center gap-2 text-sm font-semibold font-space-grotesk text-[var(--color-accent)] transition-colors duration-300 ${
-                  loading ? 'text-black' : 'group-hover:text-black'
-                }`}
-              >
-                {loading ? (
-                  <>
-                    <span className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
-                    <span>Dispatching Message...</span>
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4 stroke-[2.5]" />
-                    <span>Send Message</span>
-                  </>
-                )}
-              </span>
+              {loading ? (
+                <>
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                  Sending Message...
+                </>
+              ) : (
+                <>
+                  <Send className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  Send Message
+                </>
+              )}
             </button>
+
+            <p className="pt-1 text-center text-[10px] text-[#171717]/35">
+              Your information will only be used to respond to your inquiry.
+            </p>
           </form>
         </motion.div>
       </div>
     </section>
   );
 }
+

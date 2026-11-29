@@ -1,32 +1,101 @@
-﻿import type { Skill } from "@/lib/types";
+﻿export type SkillLayerId =
+  | "engineering"
+  | "frontend"
+  | "backend"
+  | "database"
+  | "tools";
 
-export const TECHNICAL_SKILLS: Skill[] = [
-  { id: 1, name: "Python", category: "Backend", proficiency: 88 },
-  { id: 2, name: "FastAPI", category: "Backend", proficiency: 85 },
-  { id: 3, name: "Laravel", category: "Backend", proficiency: 92 },
-  { id: 4, name: "PHP", category: "Backend", proficiency: 88 },
-  { id: 5, name: "REST APIs", category: "Backend", proficiency: 90 },
-  { id: 6, name: "Authentication & Authorization", category: "Backend", proficiency: 88 },
-  { id: 7, name: "Object-Oriented Programming", category: "Backend", proficiency: 85 },
+export type SkillIcon = {
+  slug: string;
+  variant?: "original" | "plain" | "line" | "original-wordmark";
+};
 
-  { id: 8, name: "Next.js", category: "Frontend", proficiency: 85 },
-  { id: 9, name: "React.js", category: "Frontend", proficiency: 82 },
-  { id: 10, name: "TypeScript", category: "Frontend", proficiency: 78 },
-  { id: 11, name: "JavaScript", category: "Frontend", proficiency: 85 },
-  { id: 12, name: "Tailwind CSS", category: "Frontend", proficiency: 80 },
+export type Skill = {
+  name: string;
+  icon?: SkillIcon;
+  invert?: boolean;
+};
 
-  { id: 13, name: "PostgreSQL", category: "Database", proficiency: 85 },
-  { id: 14, name: "MySQL", category: "Database", proficiency: 82 },
-  { id: 15, name: "Query Optimization", category: "Database", proficiency: 80 },
-  { id: 16, name: "Database Design", category: "Database", proficiency: 82 },
+export type SkillLayer = {
+  id: SkillLayerId;
+  title: string;
+  role: string;
+  color: string;
+  skills: Skill[];
+};
 
-  { id: 17, name: "SaaS Architecture", category: "Architecture", proficiency: 85 },
-  { id: 18, name: "Multi-Tenant Architecture", category: "Architecture", proficiency: 82 },
-  { id: 19, name: "Business Process Automation", category: "Architecture", proficiency: 80 },
-  { id: 20, name: "CRM Development", category: "Architecture", proficiency: 82 },
-  { id: 21, name: "System Design", category: "Architecture", proficiency: 78 },
 
-  { id: 22, name: "Git & GitHub", category: "Tools", proficiency: 88 },
-  { id: 23, name: "Docker", category: "Tools", proficiency: 70 },
-  { id: 24, name: "Linux", category: "Tools", proficiency: 75 },
+export const devicon = (
+  slug: string,
+  variant: string = "original"
+) => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${slug}/${slug}-${variant}.svg`;
+
+export const SKILL_LAYERS: SkillLayer[] = [
+  {
+    id: "engineering",
+    title: "Engineering Principles",
+    role: "System thinking & architecture",
+    color: "#B4532A",
+    skills: [
+      { name: "SaaS Architecture" },
+      { name: "Multi-Tenant Architecture" },
+      { name: "System Design" },
+      { name: "Business Process Automation" },
+      { name: "CRM Development" },
+    ],
+  },
+  {
+    id: "frontend",
+    title: "Frontend Engineering",
+    role: "User interface & experience",
+    color: "#38BDF8",
+    skills: [
+      { name: "Next.js", icon: { slug: "nextjs", variant: "original" }, invert: true },
+      { name: "React.js", icon: { slug: "react", variant: "original" } },
+      { name: "TypeScript", icon: { slug: "typescript", variant: "original" } },
+      { name: "JavaScript", icon: { slug: "javascript", variant: "original" } },
+      { name: "Tailwind CSS", icon: { slug: "tailwindcss", variant: "original" } },
+    ],
+  },
+  {
+    id: "backend",
+    title: "Backend Engineering",
+    role: "Application logic & APIs",
+    color: "#4ADE80",
+    skills: [
+      { name: "Laravel", icon: { slug: "laravel", variant: "original" } },
+      { name: "PHP", icon: { slug: "php", variant: "plain" } },
+      { name: "Python", icon: { slug: "python", variant: "original" } },
+      { name: "FastAPI" },
+      { name: "REST APIs" },
+      { name: "Authentication & Authorization" },
+      { name: "Object-Oriented Programming" },
+    ],
+  },
+  {
+    id: "database",
+    title: "Database Engineering",
+    role: "Data modeling & optimization",
+    color: "#C084FC",
+    skills: [
+      { name: "PostgreSQL", icon: { slug: "postgresql", variant: "original" } },
+      { name: "MySQL", icon: { slug: "mysql", variant: "original" } },
+      { name: "Database Design" },
+      { name: "Query Optimization" },
+    ],
+  },
+  {
+    id: "tools",
+    title: "Development & DevOps Tools",
+    role: "Workflow & infrastructure",
+    color: "#FBBF24",
+    skills: [
+      { name: "Git & GitHub", icon: { slug: "git", variant: "original" } },
+      { name: "Docker", icon: { slug: "docker", variant: "original" } },
+      { name: "Linux", icon: { slug: "linux", variant: "original" } },
+    ],
+  },
 ];
+
+export const layer = (id: SkillLayerId) =>
+  SKILL_LAYERS.find((item) => item.id === id)!;

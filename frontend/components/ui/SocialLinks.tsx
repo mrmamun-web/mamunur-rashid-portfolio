@@ -33,7 +33,7 @@ export default function SocialLinks() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={link.label}
-            className="flex items-center justify-center w-14 h-14 rounded-full border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all duration-300 hover:scale-110 shrink-0"
+            className="flex items-center justify-center w-14 h-14 rounded-full border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:bg-[#B4532A] hover:text-white hover:border-[#B4532A] transition-all duration-300 hover:scale-110 shrink-0"
           >
             <Icon size={22} />
           </a>
@@ -42,3 +42,4 @@ export default function SocialLinks() {
     </div>
   );
 }
+

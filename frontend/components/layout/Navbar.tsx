@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -19,7 +19,8 @@ export default function Navbar() {
    * Clean up any pending delayed scroll when the component unmounts.
    */
   useEffect(() => {
-    return () => {
+
+  return () => {
       if (scrollTimeoutRef.current) {
         clearTimeout(scrollTimeoutRef.current);
       }
@@ -103,6 +104,9 @@ export default function Navbar() {
   const handleInternalLinkClick = () => {
     setMobileOpen(false);
   };
+
+
+  if (pathname === '/') return null;
 
   return (
     <header

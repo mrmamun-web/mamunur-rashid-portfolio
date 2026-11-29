@@ -1,4 +1,4 @@
-export const SITE_CONFIG = {
+﻿export const SITE_CONFIG = {
   name: "Mamunur Rashid",
   roles: ["Full Stack Software Engineer", "Full Stack Web Developer", "SaaS Platform Builder"],
   tagline:
@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   phone: "+880 1978529953",
   dateOfBirth: "04 April 1998",
   nationality: "Bangladesh",
-  // 🎥 Future Video Link Placeholder
+  // ðŸŽ¥ Future Video Link Placeholder
   videoIntroUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
 };
 
@@ -137,3 +137,4 @@ export const RESUME_DATA = {
     }
   ]
 };
+

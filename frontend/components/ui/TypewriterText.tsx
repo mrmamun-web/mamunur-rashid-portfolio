@@ -43,9 +43,9 @@ export default function TypewriterText({
   }, [text, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, pauseDuration]);
 
   return (
-    <span>
+    <span className="text-[#B4532A]">
       {text}
-      <span className="inline-block w-[2px] h-[0.9em] bg-[var(--color-accent)] ml-1 animate-pulse align-middle" />
+      <span className="inline-block w-[2px] h-[0.9em] bg-[#B4532A] ml-1 animate-pulse align-middle" />
     </span>
   );
 }
