@@ -36,23 +36,36 @@ export default function Footer() {
   return (
     <footer
       data-theme="light"
-      className="relative w-full overflow-hidden border-t border-[#B5522B]/20 bg-[#F7F3E7] px-6 py-6 sm:py-8 text-[#B5522B] sm:px-10 lg:px-16 xl:px-20"
+      className="relative w-full overflow-hidden border-t border-[#B5522B]/20 bg-[#F7F3E7] px-6 py-6 text-[#B5522B] sm:px-10 sm:py-8 lg:px-16 xl:px-20"
     >
       <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-col items-start gap-4">
 
-        <button
-          type="button"
-          onClick={() => setShowEmail(!showEmail)}
-          className="group inline-flex items-center gap-2 rounded-full bg-[#B5522B] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
-        >
-          <Mail size={16} />
-          {showEmail ? "Close Email Signup" : "Email signup"}
-          <ArrowUpRight
-            size={15}
-            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </button>
+        {/* Email Signup and Back to Top */}
+        <div className="relative flex w-full items-center justify-between sm:block">
+          <button
+            type="button"
+            onClick={() => setShowEmail(!showEmail)}
+            className="group inline-flex items-center gap-1.5 rounded-full bg-[#B5522B] px-3.5 py-2 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
+          >
+            <Mail size={16} />
+            {showEmail ? "Close Email Signup" : "Email signup"}
+            <ArrowUpRight
+              size={15}
+              className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </button>
 
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex w-fit items-center gap-1.5 text-xs font-semibold text-[#B5522B] transition-colors hover:opacity-70 sm:absolute sm:right-0 sm:top-0"
+          >
+            Back to top
+            <ArrowUp size={14} />
+          </button>
+        </div>
+
+        {/* Email Signup Form */}
         {showEmail && (
           <form
             onSubmit={handleSubmit}
@@ -76,56 +89,48 @@ export default function Footer() {
           </form>
         )}
 
-        <div className="flex flex-wrap items-center gap-3">
+        {/* Social Links */}
+        <div className="flex w-full flex-nowrap items-center gap-2 sm:gap-3">
 
-  <a
-    href="https://github.com/mamun441998"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="GitHub"
-    className="inline-flex items-center gap-2 rounded-full border border-[#B5522B]/40 px-5 py-2.5 text-sm font-semibold text-[#B5522B] transition-all duration-300 hover:border-[#B5522B] hover:bg-[#B5522B] hover:text-white"
-  >
-    <GithubIcon size={19} />
-    <span>GitHub</span>
-  </a>
+          <a
+            href="https://github.com/mamun441998"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#B5522B]/40 px-3 py-2 text-xs font-semibold text-[#B5522B] transition-all duration-300 hover:border-[#B5522B] hover:bg-[#B5522B] hover:text-white sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
+          >
+            <GithubIcon size={17} />
+            <span>GitHub</span>
+          </a>
 
-  <a
-    href="https://linkedin.com/in/mrmamunweb"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="LinkedIn"
-    className="inline-flex items-center gap-2 rounded-full border border-[#B5522B]/40 px-5 py-2.5 text-sm font-semibold text-[#B5522B] transition-all duration-300 hover:border-[#B5522B] hover:bg-[#B5522B] hover:text-white"
-  >
-    <LinkedinIcon size={19} />
-    <span>LinkedIn</span>
-  </a>
+          <a
+            href="https://linkedin.com/in/mrmamunweb"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#B5522B]/40 px-3 py-2 text-xs font-semibold text-[#B5522B] transition-all duration-300 hover:border-[#B5522B] hover:bg-[#B5522B] hover:text-white sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
+          >
+            <LinkedinIcon size={17} />
+            <span>LinkedIn</span>
+          </a>
 
-  <a
-    href="mailto:mrmamun.web@gmail.com"
-    aria-label="Email"
-    className="inline-flex items-center gap-2 rounded-full border border-[#B5522B]/40 px-5 py-2.5 text-sm font-semibold text-[#B5522B] transition-all duration-300 hover:border-[#B5522B] hover:bg-[#B5522B] hover:text-white"
-  >
-    <Mail size={19} />
-    <span>Email</span>
-  </a>
+          <a
+            href="mailto:mrmamun.web@gmail.com"
+            aria-label="Email"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#B5522B]/40 px-3 py-2 text-xs font-semibold text-[#B5522B] transition-all duration-300 hover:border-[#B5522B] hover:bg-[#B5522B] hover:text-white sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
+          >
+            <Mail size={17} />
+            <span>Email</span>
+          </a>
 
-</div>
+        </div>
 
+        {/* Copyright */}
         <p className="text-left font-mono text-[10px] text-[#8A7768]">
-          © {new Date().getFullYear()} Mamunur Rashid. All rights reserved.
+          {"\u00A9"} {new Date().getFullYear()} Mamunur Rashid. All rights reserved.
         </p>
-
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="static mt-2 flex w-fit items-center gap-1.5 text-xs font-semibold sm:absolute sm:right-0 sm:top-0 sm:mt-0 text-[#B5522B] transition-colors hover:opacity-70 sm:flex"
-        >
-          Back to top
-          <ArrowUp size={14} />
-        </button>
 
       </div>
     </footer>
   );
 }
-

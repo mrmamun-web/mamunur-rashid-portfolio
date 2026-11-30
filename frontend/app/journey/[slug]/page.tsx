@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 const journeys = {
@@ -114,7 +114,7 @@ export default async function JourneyPage({
       <article className="mx-auto max-w-4xl">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] underline underline-offset-4 hover:text-[var(--color-accent)]"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#B4532A] underline underline-offset-4 hover:text-[#B4532A]"
         >
           ← Back to homepage
         </Link>
@@ -176,7 +176,7 @@ export default async function JourneyPage({
           <div className="mt-6 space-y-8">
             {journey.challenges.map((challenge, index) => (
               <div key={challenge.title}>
-                <h3 className="text-lg font-bold text-[var(--color-accent)]">
+                <h3 className="text-lg font-bold text-[#B4532A]">
                   {index + 1}. {challenge.title}
                 </h3>
                 <p className="mt-2 leading-8 text-[var(--color-text-secondary)]">
@@ -208,7 +208,7 @@ export default async function JourneyPage({
         <footer className="mt-14 border-t border-[var(--color-border)] pt-8">
           <Link
             href="/"
-            className="font-bold text-[var(--color-accent)] underline underline-offset-4 hover:text-[var(--color-accent)]"
+            className="font-bold text-[#B4532A] underline underline-offset-4 hover:text-[#B4532A]"
           >
             ← Explore more of my journey
           </Link>

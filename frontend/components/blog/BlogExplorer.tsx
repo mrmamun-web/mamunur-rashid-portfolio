@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import DOMPurify from "isomorphic-dompurify";
@@ -115,7 +115,7 @@ export default function BlogExplorer({
     }
 
     return (
-      <main className="min-h-screen bg-[#F7F3E7] text-black pt-28 sm:pt-36 pb-20 px-4 sm:px-6">
+      <main className="min-h-screen bg-[#F7F3E7] text-black pt-16 sm:pt-20 pb-20 px-4 sm:px-6">
         <style jsx global>{`
           .blog-content,
           .blog-content * {
@@ -305,7 +305,7 @@ export default function BlogExplorer({
                   <Link
                     key={post.id}
                     href={`/blog/${post.slug}`}
-                    className="group rounded-2xl border border-black/10 bg-white/50 p-5 hover:border-[#B4532A]/50 hover:-translate-y-1 transition-all"
+                    className="group rounded-2xl border border-black/10 bg-white p-5 hover:border-[#B4532A]/50 hover:-translate-y-1 transition-all"
                   >
                     <div className="flex flex-wrap gap-2 mb-4">
                       {tagList(post.tags).slice(0, 2).map((tag) => (
@@ -336,7 +336,7 @@ export default function BlogExplorer({
   const featured = posts[0];
 
   return (
-    <main className="min-h-screen bg-[#F7F3E7] text-black pt-20 sm:pt-24 pb-24 px-4 sm:px-6 lg:px-10">
+    <main className="min-h-screen bg-[#F7F3E7] text-black pt-12 sm:pt-16 pb-24 px-4 sm:px-6 lg:px-10">
       <div className="max-w-7xl mx-auto">
         <header className="max-w-3xl mb-10 sm:mb-12">
           <Link
@@ -354,7 +354,7 @@ export default function BlogExplorer({
           </h1>
 
           <p className="mt-7 text-base sm:text-lg leading-relaxed text-black/60 max-w-2xl">
-            Welcome to my corner of the web — a place for my work, ideas, and the journey behind them.
+            Welcome to my corner of the web — a place for my work, ideas, and the journey behind them. 🌱
           </p>
         </header>
 
@@ -383,7 +383,7 @@ export default function BlogExplorer({
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search articles..."
-                    className="w-full rounded-full border border-black/15 bg-white/60 py-3 pl-11 pr-5 text-sm text-black placeholder:text-black/40 outline-none focus:border-[#B4532A] transition-colors"
+                    className="w-full rounded-full border border-black/15 bg-[#F2EBD5] py-3 pl-11 pr-5 text-sm text-black placeholder:text-black/40 outline-none focus:border-[#B4532A] transition-colors"
                   />
                 </div>
               </div>
@@ -397,7 +397,7 @@ export default function BlogExplorer({
                     className={`shrink-0 rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
                       category === item
                         ? "bg-[#B4532A] text-white"
-                        : "bg-white/60 border border-black/10 text-black/65 hover:border-[#B4532A]/50 hover:text-[#B4532A]"
+                        : "bg-[#F2EBD5] border border-black/10 text-black/65 hover:border-[#B4532A]/50 hover:text-[#B4532A]"
                     }`}
                   >
                     {item}
@@ -410,8 +410,8 @@ export default function BlogExplorer({
               </p>
 
             {featured && (
-              <section className="mb-20">
-                <div className="flex items-center gap-3 mb-7">
+              <section className="mb-12">
+                <div className="flex items-center gap-3 mb-6">
                   <span className="w-8 h-px bg-[#B4532A]" />
                   <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#B4532A]">
                     Featured article
@@ -420,9 +420,9 @@ export default function BlogExplorer({
 
                 <Link
                   href={`/blog/${featured.slug}`}
-                  className="group grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-3xl border border-black/10 bg-white/45 hover:border-[#B4532A]/40 transition-colors"
+                  className="group flex flex-row items-stretch gap-3 sm:gap-7 overflow-hidden rounded-2xl border border-black/10 bg-[#F2EBD5] p-2.5 sm:p-5 hover:border-[#B4532A]/50 transition-all duration-300"
                 >
-                  <div className="relative min-h-[240px] sm:min-h-[360px] bg-[#EAE3D4] overflow-hidden">
+                  <div className="relative w-[76px] sm:w-[180px] shrink-0 h-[125px] min-h-0 self-start sm:h-auto sm:min-h-[175px] sm:self-stretch overflow-hidden rounded-xl bg-[#EAE3D4]">
                     {featured.hero_image_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -432,41 +432,40 @@ export default function BlogExplorer({
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <BookOpen size={64} strokeWidth={1} className="text-[#B4532A]/40" />
+                        <BookOpen size={36} strokeWidth={1} className="text-[#B4532A]/40" />
                       </div>
                     )}
                   </div>
 
-                  <div className="p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
-                    <div className="flex flex-wrap gap-2 mb-6">
+                  <div className="min-w-0 flex-1 py-1 sm:py-2 flex flex-col justify-center">
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2 sm:mb-3">
                       {tagList(featured.tags).slice(0, 3).map((tag) => (
-                        <span key={tag} className="text-[10px] font-semibold uppercase tracking-wider text-[#B4532A] bg-[#B4532A]/10 px-3 py-1.5 rounded-full">
+                        <span key={tag} className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-[#B4532A] bg-[#B4532A]/10 px-2.5 py-1 rounded-full">
                           {tag}
                         </span>
                       ))}
                     </div>
 
-                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight font-space-grotesk group-hover:text-[#B4532A] transition-colors">
+                    <h2 className="text-base sm:text-2xl lg:text-3xl font-bold leading-snug font-space-grotesk group-hover:text-[#B4532A] transition-colors">
                       {featured.title}
                     </h2>
 
-                    <p className="text-black/60 leading-relaxed mt-5 line-clamp-4">
+                    <p className="text-[11px] sm:text-sm text-black/60 leading-snug sm:leading-relaxed mt-1.5 sm:mt-2 line-clamp-2 sm:line-clamp-3">
                       {featured.excerpt}
                     </p>
 
-                    <div className="mt-7">
+                    <div className="mt-3">
                       <ArticleMeta post={featured} />
                     </div>
 
-                    <span className="inline-flex items-center gap-2 text-[#B4532A] font-semibold mt-8">
+                    <span className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#B4532A] font-semibold mt-3">
                       Read featured article
-                      <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+                      <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
                 </Link>
               </section>
             )}
-
             <section>
               {filteredPosts.length === 0 ? (
                 <div className="py-16 text-center border-y border-black/10">
@@ -486,68 +485,69 @@ export default function BlogExplorer({
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="flex flex-col gap-4">
                   {filteredPosts
                     .filter((post) => post.slug !== featured?.slug)
                     .map((post, index) => (
                       <motion.article
                         key={post.id}
-                        initial={{ opacity: 0, y: 16 }}
+                        initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.35, delay: (index % 3) * 0.07 }}
-                        className="group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white/45 hover:border-[#B4532A]/40 hover:-translate-y-1 transition-all duration-300"
+                        transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.2) }}
+                        className="group flex flex-row items-stretch gap-4 sm:gap-7 rounded-2xl border border-black/10 bg-white p-3 sm:p-5 hover:border-[#B4532A]/50 transition-all duration-300"
                       >
-                        <Link href={`/blog/${post.slug}`} className="block">
-                          <div className="relative aspect-[16/9] overflow-hidden bg-[#EAE3D4]">
-                            {post.hero_image_url ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img
-                                src={post.hero_image_url}
-                                alt={post.title}
-                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                              />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center">
-                                <BookOpen size={36} strokeWidth={1} className="text-[#B4532A]/40" />
-                              </div>
-                            )}
-                          </div>
+                        <Link
+                          href={`/blog/${post.slug}`}
+                          className="relative w-[105px] sm:w-[180px] shrink-0 min-h-[145px] sm:min-h-[165px] overflow-hidden rounded-xl bg-[#EAE3D4]"
+                        >
+                          {post.hero_image_url ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={post.hero_image_url}
+                              alt={post.title}
+                              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            />
+                          ) : (
+                            <div className="absolute inset-0 flex items-center justify-center">
+                              <BookOpen size={36} strokeWidth={1} className="text-[#B4532A]/40" />
+                            </div>
+                          )}
                         </Link>
 
-                        <div className="p-6 flex flex-col flex-1">
-                          <div className="flex flex-wrap gap-2 mb-4">
+                        <div className="min-w-0 flex-1 py-1 sm:py-2 flex flex-col justify-center">
+                          <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2 sm:mb-3">
                             {tagList(post.tags).slice(0, 2).map((tag) => (
-                              <span key={tag} className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#B4532A]">
+                              <span key={tag} className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-[#B4532A]">
                                 <Tag size={11} /> {tag}
                               </span>
                             ))}
                           </div>
 
                           <Link href={`/blog/${post.slug}`}>
-                            <h3 className="text-xl font-bold leading-snug font-space-grotesk group-hover:text-[#B4532A] transition-colors line-clamp-2">
+                            <h3 className="text-lg sm:text-2xl font-bold leading-snug font-space-grotesk group-hover:text-[#B4532A] transition-colors">
                               {post.title}
                             </h3>
                           </Link>
 
-                          <p className="text-sm leading-relaxed text-black/55 mt-3 line-clamp-3 flex-1">
+                          <p className="text-xs sm:text-sm leading-relaxed text-black/55 mt-2 line-clamp-3">
                             {post.excerpt}
                           </p>
 
-                          <div className="mt-6 pt-5 border-t border-black/10">
+                          <div className="mt-3">
                             <ArticleMeta post={post} />
-                            <Link
-                              href={`/blog/${post.slug}`}
-                              className="inline-flex items-center gap-2 text-sm font-semibold text-[#B4532A] mt-5 hover:gap-3 transition-all"
-                            >
-                              Read article <ArrowRight size={15} />
-                            </Link>
                           </div>
+
+                          <Link
+                            href={`/blog/${post.slug}`}
+                            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#B4532A] mt-3 hover:gap-3 transition-all"
+                          >
+                            Read article <ArrowRight size={15} />
+                          </Link>
                         </div>
                       </motion.article>
                     ))}
-                </div>
-              )}
+                </div>              )}
             </section>
           </>
         )}
@@ -555,6 +555,12 @@ export default function BlogExplorer({
     </main>
   );
 }
+
+
+
+
+
+
 
 
 

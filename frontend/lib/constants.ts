@@ -1,6 +1,6 @@
-﻿export const SITE_CONFIG = {
+export const SITE_CONFIG = {
   name: "Mamunur Rashid",
-  roles: ["Full Stack Software Engineer", "Full Stack Web Developer", "SaaS Platform Builder"],
+  roles: ["Software Engineer", " AI Automation Specialist", "Turn Ideas Into Scalable Software"],
   tagline:
     "I build SaaS platforms, CRM systems, and marketplace applications using Laravel, Next.js, and PostgreSQL.",
   location: "Dhaka, Bangladesh",
@@ -8,7 +8,7 @@
   phone: "+880 1978529953",
   dateOfBirth: "04 April 1998",
   nationality: "Bangladesh",
-  // ðŸŽ¥ Future Video Link Placeholder
+  // 🎥 Future Video Link Placeholder
   videoIntroUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
 };
 

@@ -1,4 +1,4 @@
-﻿import { getToken, removeToken } from "@/lib/auth";
+import { getToken, removeToken } from "@/lib/auth";
 import type {
   AnalyticsStats,
   Blog,
@@ -91,7 +91,7 @@ export async function fetcher<T>(endpoint: string): Promise<T> {
   return request<T>(endpoint, { method: "GET" });
 }
 
-/** OAuth2 password login â€” must be form-urlencoded for FastAPI. */
+/** OAuth2 password login — must be form-urlencoded for FastAPI. */
 export async function loginRequest(
   username: string,
   password: string
@@ -151,7 +151,7 @@ export async function uploadBlogImage(file: File): Promise<{ url: string; id: nu
 
   const res = await fetch(`${API_URL}/api/blogs/upload-image`, {
     method: "POST",
-    headers, // no Content-Type â€” the browser sets the multipart boundary
+    headers, // no Content-Type — the browser sets the multipart boundary
     body: form,
   });
   if (!res.ok) {

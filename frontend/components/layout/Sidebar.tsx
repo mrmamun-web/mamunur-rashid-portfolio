@@ -81,6 +81,119 @@ function DeveloperLogo() {
   );
 }
 
+function RobotMascot() {
+  return (
+    <div
+      className="robot-mascot shrink-0 flex items-center justify-center"
+      role="img"
+      aria-label="Animated developer robot blinking and waving hello"
+    >
+      <svg
+        viewBox="0 0 76 70"
+        width="46"
+        height="42"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        {/* Antenna */}
+        <g className="robot-antenna">
+          <path
+            d="M32 18V9"
+            stroke="#171717"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          <circle cx="32" cy="7" r="3.5" fill="#B4532A" />
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            values="-12 32 18; 12 32 18; -12 32 18"
+            dur="2s"
+            repeatCount="indefinite"
+          />
+        </g>
+
+        {/* Robot face */}
+        <rect
+          x="10"
+          y="19"
+          width="44"
+          height="34"
+          rx="11"
+          fill="#F7F3E7"
+          stroke="#171717"
+          strokeWidth="2.5"
+        />
+
+        <path
+          d="M10 30H5M54 30H59"
+          stroke="#B4532A"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+
+        {/* Native SVG eye blinking */}
+        <g transform="translate(0 34)">
+          <g>
+            <animateTransform
+              attributeName="transform"
+              type="scale"
+              values="1 1; 1 0.08; 1 1; 1 1"
+              keyTimes="0; 0.04; 0.08; 1"
+              dur="3.6s"
+              repeatCount="indefinite"
+            />
+            <g transform="translate(0 -34)">
+              <rect x="18" y="29" width="9" height="10" rx="4" fill="#B4532A" />
+              <rect x="37" y="29" width="9" height="10" rx="4" fill="#B4532A" />
+            </g>
+          </g>
+        </g>
+
+        {/* Smile */}
+        <path
+          d="M27 45Q32 49 37 45"
+          stroke="#171717"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+
+        {/* Body */}
+        <path
+          d="M21 53V61H43V53"
+          stroke="#171717"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        <circle cx="32" cy="61" r="2.5" fill="#B4532A" />
+
+        {/* Native SVG waving hand */}
+        <g className="robot-wave-arm">
+          <path
+            d="M53 40C58 37 60 33 62 29"
+            stroke="#171717"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M61 30L60 24M63 29L65 24M59 31L56 27"
+            stroke="#B4532A"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            values="0 53 40; -35 53 40; 12 53 40; -35 53 40; 12 53 40; -25 53 40; 0 53 40; 0 53 40"
+            keyTimes="0; 0.08; 0.16; 0.24; 0.32; 0.4; 0.48; 1"
+            dur="5s"
+            repeatCount="indefinite"
+          />
+        </g>
+      </svg>
+    </div>
+  );
+}
 export default function Sidebar() {
   const [activeSection, setActiveSection] = useState("brief");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -172,7 +285,9 @@ export default function Sidebar() {
             <DeveloperLogo />
           </button>
 
-          <div className="portfolio-sidebar__actions self-center">
+          <div className="portfolio-sidebar__actions self-center flex items-center gap-2">
+            <RobotMascot />
+
             <span
               className="portfolio-sidebar__status"
               title="Available for work"
@@ -219,7 +334,7 @@ export default function Sidebar() {
 
         {/* Bottom Links */}
         <div className="portfolio-sidebar__bottom">
-          <div className="portfolio-sidebar__socials">
+          <div className="portfolio-sidebar__socials" style={{ transform: "translateX(4px)" }}>
             <a
               href="mailto:mrmamun.web@gmail.com"
               aria-label="Email"
@@ -235,7 +350,9 @@ export default function Sidebar() {
               aria-label="GitHub"
               title="GitHub"
             >
-              <GitBranch size={24} />
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fillRule="evenodd" clipRule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.084 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-5.467-1.334-5.467-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.12 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.625-5.48 5.92.43.37.814 1.102.814 2.222v3.293c0 .322.216.694.825.576C20.565 21.796 24 17.297 24 12 24 5.37 18.627 0 12 0Z" />
+              </svg>
             </a>
 
             <a
@@ -290,5 +407,6 @@ export default function Sidebar() {
     </>
   );
 }
+
 
 

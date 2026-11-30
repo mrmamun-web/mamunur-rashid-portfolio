@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { motion } from "framer-motion";
 const specs = [
@@ -215,10 +215,8 @@ return (
       </div>
 
       {/* Bottom Ticker */}
-      <div className="relative mt-16 flex h-[64px] w-[120%] -translate-x-[8%] rotate-[-2deg] items-center justify-center bg-[#B4532A] sm:mt-20">
-        <p className="whitespace-nowrap text-center text-[11px] font-semibold uppercase tracking-[0.35em] text-[#FFF8EF] sm:text-sm sm:tracking-[0.55em]">
-          BUILD&nbsp; • &nbsp;INNOVATE&nbsp; • &nbsp;GROW&nbsp; • &nbsp;CREATE&nbsp; • &nbsp;BUILD&nbsp; • &nbsp;INNOVATE&nbsp; • &nbsp;GROW
-        </p>
+      <div className="relative mt-16 flex h-[46px] w-[110%] -translate-x-[5%] rotate-[-2deg] items-center justify-center bg-[#B4532A] sm:mt-20 sm:h-[64px] sm:w-[120%] sm:-translate-x-[8%]">
+        <p className="whitespace-nowrap text-center text-[9px] font-semibold uppercase tracking-[0.16em] text-[#FFF8EF] sm:text-sm sm:tracking-[0.55em]">BUILD{" "}{'\u2022'}{" "}INNOVATE{" "}{'\u2022'}{" "}GROW{" "}{'\u2022'}{" "}CREATE{" "}{'\u2022'}{" "}BUILD{" "}{'\u2022'}{" "}INNOVATE{" "}{'\u2022'}{" "}GROW</p>
       </div>
     </section>
   );

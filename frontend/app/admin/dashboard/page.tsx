@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
@@ -124,7 +124,7 @@ export default function AdminDashboard() {
   if (!ready || !authenticated) {
     return (
       <div className="h-screen w-screen flex items-center justify-center bg-[#050505] text-[#00FFC2]">
-        <p className="animate-pulse font-mono text-sm">Authenticatingâ€¦</p>
+        <p className="animate-pulse font-mono text-sm">Authenticating…</p>
       </div>
     );
   }

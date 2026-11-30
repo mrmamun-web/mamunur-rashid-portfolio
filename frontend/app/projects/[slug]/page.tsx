@@ -95,7 +95,7 @@ export default function ProjectCaseStudyPage() {
                 href={article.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#B4532A] px-5 py-3 text-sm font-semibold text-black hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#B4532A] px-5 py-3 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
               >
                 Live Demo <ExternalLink size={15} />
               </a>
@@ -251,7 +251,7 @@ export default function ProjectCaseStudyPage() {
 
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#B4532A] px-5 py-3 text-sm font-semibold text-black hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#B4532A] px-5 py-3 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
           >
             All Projects <ArrowUpRight size={16} />
           </Link>
@@ -261,5 +261,6 @@ export default function ProjectCaseStudyPage() {
     </main>
   );
 }
+
 
 

@@ -1,6 +1,7 @@
-﻿"use client";
+﻿
+"use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Printer,
@@ -23,29 +24,35 @@ import Link from "next/link";
 import Image from "next/image";
 import { SITE_CONFIG, RESUME_DATA } from "@/lib/constants";
 
-export default function ResumePage() {
-  const [filter, setFilter] = useState<"all" | "experience" | "projects" | "skills">("all");
-  const [zoomLevel, setZoomLevel] = useState<number>(1);
+type ResumeFilter = "all" | "experience" | "projects" | "skills";
 
-  // Print Handle with Automatic Zoom Reset for PDF
+export default function ResumePage() {
+  const [filter, setFilter] = useState<ResumeFilter>("all");
+  const [zoomLevel, setZoomLevel] = useState(1);
+
+  // Print resume with all sections visible and zoom reset.
   const handlePrint = () => {
-    const currentZoom = zoomLevel;
-    // Temporarily reset zoom to 100% for 100% accurate PDF output
+    const previousFilter = filter;
+    const previousZoom = zoomLevel;
+
+    setFilter("all");
     setZoomLevel(1);
-    
-    setTimeout(() => {
+
+    window.setTimeout(() => {
       window.print();
-      // Restore previous zoom level after print dialog opens
-      setZoomLevel(currentZoom);
-    }, 50);
+
+      // Restore the previous screen settings after printing.
+      setFilter(previousFilter);
+      setZoomLevel(previousZoom);
+    }, 300);
   };
 
   const handleZoomIn = () => {
-    setZoomLevel((prev) => Math.min(prev + 0.15, 1.6));
+    setZoomLevel((prev) => Math.min(Number((prev + 0.15).toFixed(2)), 1.6));
   };
 
   const handleZoomOut = () => {
-    setZoomLevel((prev) => Math.max(prev - 0.15, 0.6));
+    setZoomLevel((prev) => Math.max(Number((prev - 0.15).toFixed(2)), 0.6));
   };
 
   const handleResetZoom = () => {
@@ -53,17 +60,18 @@ export default function ResumePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F3E7] text-black pt-20 pb-16 px-2 md:px-6 selection:bg-[#B4532A] selection:text-black print:p-0 print:m-0 print:bg-white print:text-black">
-      
-      {/* PERFECT FULL-PAGE COVERAGE PRINT CSS (FORCE 100% SCALE IN PRINT) */}
+    <div className="min-h-screen bg-[#F7F3E7] text-black pt-12 md:pt-20 pb-10 md:pb-16 px-2 md:px-6 selection:bg-[#B4532A] selection:text-black print:p-0 print:m-0 print:bg-white print:text-black">
+
+      {/* PRINT STYLES */}
       <style jsx global>{`
         @media print {
           @page {
             size: A4 portrait;
-            margin: 0mm !important;
+            margin: 0mm;
           }
 
-          html, body {
+          html,
+          body {
             background: #F7F3E7 !important;
             color: #000000 !important;
             -webkit-print-color-adjust: exact !important;
@@ -73,14 +81,17 @@ export default function ResumePage() {
             margin: 0 !important;
             padding: 0 !important;
             overflow: hidden !important;
+            page-break-after: avoid !important;
           }
 
-          /* Hide UI Overlays */
-          nav, header:not(.print-header), .print-hide {
+          /* Hide navigation and screen-only controls */
+          nav,
+          header:not(.print-header),
+          .print-hide {
             display: none !important;
           }
 
-          /* FORCE RESET ZOOM AND TRANSFORM ON PRINT */
+          /* Reset zoom and transformations */
           .print-zoom-wrapper {
             transform: none !important;
             zoom: 1 !important;
@@ -88,9 +99,7 @@ export default function ResumePage() {
             max-width: 100% !important;
           }
 
-          /* Force Container to Cover the full A4 page.
-             Use fixed mm (not vw/vh) so mobile browsers size it to the A4 sheet,
-             not the small device viewport â€” otherwise mobile PDFs come out squished. */
+          /* A4 resume page configuration */
           .print-resume-card {
             transform: none !important;
             zoom: 1 !important;
@@ -99,6 +108,7 @@ export default function ResumePage() {
             border-radius: 0 !important;
             width: 210mm !important;
             height: 297mm !important;
+            min-height: 297mm !important;
             max-width: 210mm !important;
             max-height: 297mm !important;
             margin: 0 auto !important;
@@ -109,9 +119,11 @@ export default function ResumePage() {
             justify-content: space-between !important;
             box-sizing: border-box !important;
             overflow: hidden !important;
+            page-break-after: avoid !important;
+            break-after: avoid !important;
           }
 
-          /* Print Header Styling */
+          /* Print header styling */
           .print-header {
             display: flex !important;
             background: #f3f4f6 !important;
@@ -162,8 +174,8 @@ export default function ResumePage() {
             color: #111827 !important;
           }
 
-          .print-resume-card p, 
-          .print-resume-card span, 
+          .print-resume-card p,
+          .print-resume-card span,
           .print-resume-card li {
             color: #374151 !important;
           }
@@ -184,7 +196,7 @@ export default function ResumePage() {
             border-radius: 4px !important;
           }
 
-          /* Two-Column Grid Setup with Stretch Fill */
+          /* Two-column print layout */
           .print-grid {
             display: grid !important;
             grid-template-columns: 58% 40% !important;
@@ -216,30 +228,35 @@ export default function ResumePage() {
         }
       `}</style>
 
-      {/* Control Action Bar */}
-      <div className="max-w-4xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-4 print-hide">
+      {/* CONTROL ACTION BAR */}
+      <div className="max-w-4xl mx-auto mb-3 md:mb-6 flex flex-wrap items-center justify-between gap-3 md:gap-4 print-hide">
+
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-black hover:text-[#B4532A] transition-colors group"
         >
-          <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft
+            size={16}
+            className="group-hover:-translate-x-1 transition-transform"
+          />
           <span>Back to Portfolio</span>
         </Link>
 
-        {/* Controls: Zoom & Print Buttons */}
+        {/* ZOOM AND PRINT CONTROLS */}
         <div className="flex items-center gap-3">
-          
-          {/* Zoom Buttons Container */}
+
           <div className="flex items-center gap-1 bg-[#F1EAD5] border border-[#B4532A]/20 rounded-full px-3 py-1 font-mono text-xs backdrop-blur-md">
+
             <button
               onClick={handleZoomOut}
               title="Zoom Out"
+              aria-label="Zoom Out"
               className="p-1 hover:text-[#B4532A] transition-colors disabled:opacity-30 cursor-pointer"
               disabled={zoomLevel <= 0.6}
             >
               <ZoomOut size={16} />
             </button>
-            
+
             <span className="px-2 text-black min-w-[50px] text-center font-bold">
               {Math.round(zoomLevel * 100)}%
             </span>
@@ -247,6 +264,7 @@ export default function ResumePage() {
             <button
               onClick={handleZoomIn}
               title="Zoom In"
+              aria-label="Zoom In"
               className="p-1 hover:text-[#B4532A] transition-colors disabled:opacity-30 cursor-pointer"
               disabled={zoomLevel >= 1.6}
             >
@@ -257,6 +275,7 @@ export default function ResumePage() {
               <button
                 onClick={handleResetZoom}
                 title="Reset Zoom"
+                aria-label="Reset Zoom"
                 className="p-1 ml-1 text-black hover:text-[#B4532A] transition-colors cursor-pointer"
               >
                 <RotateCcw size={14} />
@@ -264,10 +283,10 @@ export default function ResumePage() {
             )}
           </div>
 
-          {/* Download PDF / Print Button */}
+          {/* DOWNLOAD PDF / PRINT */}
           <button
             onClick={handlePrint}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#B4532A] text-white font-bold text-xs font-mono hover:bg-[#A34825] transition-all shadow-none hover:shadow-none cursor-pointer"
+            className="flex items-center justify-center gap-1.5 px-3 md:px-6 py-2 md:py-2.5 rounded-full bg-[#B4532A] text-white font-bold text-[10px] md:text-xs font-mono whitespace-nowrap shrink-0 hover:bg-[#A34825] transition-all cursor-pointer"
           >
             <Printer size={16} />
             <span>Download PDF / Print</span>
@@ -275,16 +294,17 @@ export default function ResumePage() {
         </div>
       </div>
 
-      {/* Category Tabs */}
-      <div className="max-w-4xl mx-auto mb-6 flex flex-wrap items-center justify-center gap-2 font-mono text-xs print-hide">
+      {/* CATEGORY FILTERS */}
+      <div className="max-w-4xl mx-auto mb-3 md:mb-6 flex flex-wrap items-center justify-center gap-2 font-mono text-xs print-hide">
+
         {(["all", "experience", "projects", "skills"] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setFilter(tab)}
             className={`px-4 py-1.5 rounded-full capitalize transition-all cursor-pointer ${
               filter === tab
-                ? "bg-[#B4532A] text-white font-bold shadow-[0_0_15px_rgba(0,255,194,0.3)] scale-105"
-                : "bg-[#F1EAD5] text-black hover:text-black border border-[#B4532A]/20 hover:border-[#B4532A]/40"
+                ? "bg-[#B4532A] text-white font-bold scale-105"
+                : "bg-transparent text-black hover:text-[#B4532A] border border-[#B4532A]/20 hover:border-[#B4532A]/40"
             }`}
           >
             {tab}
@@ -292,10 +312,10 @@ export default function ResumePage() {
         ))}
       </div>
 
-      {/* Scrollable Container for Dynamic Zooming */}
-      <div className="w-full flex justify-center items-start overflow-x-auto py-4 min-h-[85vh]">
-        
-        {/* Actual Zoom Wrapper */}
+      {/* RESUME VIEWPORT */}
+      <div className="w-full flex justify-center items-start overflow-x-auto py-1 md:py-4 min-h-[85vh]">
+
+        {/* ZOOM WRAPPER */}
         <div
           style={{
             transform: `scale(${zoomLevel})`,
@@ -310,43 +330,55 @@ export default function ResumePage() {
             transition={{ duration: 0.3 }}
             className="print-resume-card w-full bg-[#F1EAD5] border-2 border-[#B4532A]/20 rounded-2xl overflow-hidden shadow-none relative flex flex-col justify-between"
           >
-            {/* Background Glow */}
+
+            {/* BACKGROUND GLOW */}
             <div className="absolute top-0 right-0 w-[350px] h-[350px] bg-[#B4532A]/5 blur-[120px] rounded-full pointer-events-none print-hide" />
 
-            {/* Header */}
+            {/* RESUME HEADER */}
             <header className="print-header bg-[#F1EAD5] p-4 md:p-5 border-b border-[#B4532A]/20">
               <div className="flex items-center justify-between gap-4 w-full">
-                
-                {/* Left Header Info */}
+
+                {/* PERSONAL INFORMATION */}
                 <div className="flex-1">
+
                   <div className="flex items-center gap-2 mb-1 print-hide">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#B4532A]/10 border border-[#B4532A]/30 text-[#B4532A] font-mono text-[10px] font-semibold">
-                      <Sparkles size={11} /> {SITE_CONFIG.roles[0]}
+                      <Sparkles size={11} />
+                      {SITE_CONFIG.roles[0]}
                     </span>
                   </div>
+
                   <h1 className="text-2xl md:text-3xl font-extrabold text-black tracking-tight">
                     {SITE_CONFIG.name}
                   </h1>
+
                   <p className="text-[#B4532A] font-mono text-xs md:text-sm mt-0.5 font-semibold tracking-wide">
-                    Full Stack Web Developer & SaaS Architect
+                    Software Engineer
                   </p>
 
-                  {/* Contact Grid */}
-                  <div className="grid grid-cols-2 gap-2 font-mono text-[10px] md:text-[11px] text-black mt-2.5">
+                  {/* CONTACT INFORMATION */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-[10px] md:text-[11px] text-black mt-2.5 min-w-0">
+
                     <div className="print-contact-badge flex items-center gap-1.5 bg-[#F1EAD5] px-2 py-1 rounded-lg border border-[#B4532A]/20">
                       <Phone size={12} className="text-[#B4532A] print-icon-teal" />
                       <span className="font-medium">{SITE_CONFIG.phone}</span>
                     </div>
+
                     <div className="print-contact-badge flex items-center gap-1.5 bg-[#F1EAD5] px-2 py-1 rounded-lg border border-[#B4532A]/20">
                       <Mail size={12} className="text-[#B4532A] print-icon-teal" />
-                      <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-[#B4532A] transition-colors truncate font-medium">
+                      <a
+                        href={`mailto:${SITE_CONFIG.email}`}
+                        className="hover:text-[#B4532A] transition-colors font-medium break-all min-w-0"
+                      >
                         {SITE_CONFIG.email}
                       </a>
                     </div>
+
                     <div className="print-contact-badge flex items-center gap-1.5 bg-[#F1EAD5] px-2 py-1 rounded-lg border border-[#B4532A]/20">
                       <MapPin size={12} className="text-[#B4532A] print-icon-teal" />
                       <span className="font-medium">{SITE_CONFIG.location}</span>
                     </div>
+
                     <div className="print-contact-badge flex items-center gap-1.5 bg-[#F1EAD5] px-2 py-1 rounded-lg border border-[#B4532A]/20">
                       <Globe size={12} className="text-[#B4532A] print-icon-teal" />
                       <span className="font-medium">{SITE_CONFIG.nationality}</span>
@@ -354,7 +386,7 @@ export default function ResumePage() {
                   </div>
                 </div>
 
-                {/* Profile Image */}
+                {/* PROFILE IMAGE */}
                 <div className="relative shrink-0 w-24 h-24 md:w-28 md:h-28 rounded-xl overflow-hidden border-2 border-[#B4532A]/40 shadow-lg bg-[#F1EAD5] print:border-gray-300">
                   <Image
                     src="/Profile-Picture.png"
@@ -369,48 +401,62 @@ export default function ResumePage() {
               </div>
             </header>
 
-            {/* Main Content Layout */}
+            {/* MAIN CONTENT */}
             <div className="p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 print-grid print:p-0 flex-grow">
-              
-              {/* Left Column */}
+
+              {/* LEFT COLUMN */}
               <div className="lg:col-span-7 space-y-3.5 print-compact-gap">
-                
-                {/* Executive Summary */}
+
+                {/* EXECUTIVE SUMMARY */}
                 {(filter === "all" || filter === "experience") && (
                   <section className="space-y-1">
                     <h2 className="text-xs font-mono uppercase tracking-widest text-[#B4532A] font-bold flex items-center gap-1.5 border-b border-[#B4532A]/20 pb-1">
-                      <Code2 size={13} /> Executive Summary
+                      <Code2 size={13} />
+                      Executive Summary
                     </h2>
+
                     <p className="text-xs text-black leading-relaxed bg-[#F1EAD5] p-2.5 rounded-xl border border-[#B4532A]/20 print-box-padding print-text-shrink">
                       {RESUME_DATA.summary}
                     </p>
                   </section>
                 )}
 
-                {/* Work Experience */}
+                {/* WORK EXPERIENCE */}
                 {(filter === "all" || filter === "experience") && (
                   <section className="space-y-1.5">
                     <h2 className="text-xs font-mono uppercase tracking-widest text-[#B4532A] font-bold flex items-center gap-1.5 border-b border-[#B4532A]/20 pb-1">
-                      <Briefcase size={13} /> Work Experience
+                      <Briefcase size={13} />
+                      Work Experience
                     </h2>
 
                     {RESUME_DATA.experience.map((exp, idx) => (
-                      <div 
-                        key={idx} 
+                      <div
+                        key={idx}
                         className="space-y-1 bg-gradient-to-b from-white/[0.03] to-transparent p-2.5 rounded-xl border border-[#B4532A]/20 print-box-padding"
                       >
                         <div className="flex items-baseline justify-between gap-1">
-                          <h3 className="text-xs font-bold text-black">{exp.role}</h3>
+                          <h3 className="text-xs font-bold text-black">
+                            {exp.role}
+                          </h3>
+
                           <span className="print-chip text-[10px] font-mono font-semibold text-[#B4532A] bg-[#B4532A]/10 px-2 py-0.5 rounded border border-[#B4532A]/20">
                             {exp.period}
                           </span>
                         </div>
-                        <div className="text-[10px] font-mono text-black font-medium">{exp.company} â€¢ {exp.location}</div>
-                        
+
+                        <div className="text-[10px] font-mono text-black font-medium">
+                          {exp.company} • {exp.location}
+                        </div>
+
                         <ul className="mt-1 space-y-1 text-[11px] text-black">
                           {exp.points.map((pt, pIdx) => (
-                            <li key={pIdx} className="flex items-start gap-1.5 leading-relaxed print-text-shrink">
-                              <span className="text-[#B4532A] print-icon-teal font-bold">â€¢</span>
+                            <li
+                              key={pIdx}
+                              className="flex items-start gap-1.5 leading-relaxed print-text-shrink"
+                            >
+                              <span className="text-[#B4532A] print-icon-teal font-bold">
+                                •
+                              </span>
                               <span>{pt}</span>
                             </li>
                           ))}
@@ -420,27 +466,42 @@ export default function ResumePage() {
                   </section>
                 )}
 
-                {/* Featured Projects */}
+                {/* FEATURED PROJECTS */}
                 {(filter === "all" || filter === "projects") && (
                   <section className="space-y-1.5">
                     <h2 className="text-xs font-mono uppercase tracking-widest text-[#B4532A] font-bold flex items-center gap-1.5 border-b border-[#B4532A]/20 pb-1">
-                      <Layers size={13} /> Featured SaaS Projects
+                      <Layers size={13} />
+                      Featured SaaS Projects
                     </h2>
 
                     {RESUME_DATA.projects.map((proj, idx) => (
-                      <div key={idx} className="space-y-1 bg-[#F1EAD5] p-2.5 rounded-xl border border-[#B4532A]/20 print-box-padding">
+                      <div
+                        key={idx}
+                        className="space-y-1 bg-[#F1EAD5] p-2.5 rounded-xl border border-[#B4532A]/20 print-box-padding"
+                      >
                         <div className="flex items-baseline justify-between flex-wrap gap-1">
                           <h3 className="text-xs font-bold text-black flex items-center gap-1">
-                            {proj.name} 
-                            <span className="text-[10px] font-normal text-black">({proj.subtitle})</span>
+                            {proj.name}
+                            <span className="text-[10px] font-normal text-black">
+                              ({proj.subtitle})
+                            </span>
                           </h3>
-                          <span className="text-[10px] font-mono text-black font-medium">{proj.period}</span>
+
+                          <span className="text-[10px] font-mono text-black font-medium">
+                            {proj.period}
+                          </span>
                         </div>
-                        <p className="text-[11px] text-black leading-relaxed print-text-shrink">{proj.description}</p>
-                        
+
+                        <p className="text-[11px] text-black leading-relaxed print-text-shrink">
+                          {proj.description}
+                        </p>
+
                         <div className="flex flex-wrap gap-1 pt-0.5">
                           {proj.highlights.map((h, hIdx) => (
-                            <span key={hIdx} className="print-chip px-1.5 py-0.5 rounded bg-[#B4532A]/10 text-[#B4532A] text-[9px] font-mono font-medium border border-[#B4532A]/20">
+                            <span
+                              key={hIdx}
+                              className="print-chip px-1.5 py-0.5 rounded bg-[#B4532A]/10 text-[#B4532A] text-[9px] font-mono font-medium border border-[#B4532A]/20"
+                            >
                               {h}
                             </span>
                           ))}
@@ -450,17 +511,24 @@ export default function ResumePage() {
                   </section>
                 )}
 
-                {/* Programming Languages */}
+                {/* PROGRAMMING LANGUAGES */}
                 {(filter === "all" || filter === "skills") && (
                   <section className="space-y-1.5">
                     <h2 className="text-xs font-mono uppercase tracking-widest text-[#B4532A] font-bold flex items-center gap-1.5 border-b border-[#B4532A]/20 pb-1">
-                      <Code2 size={13} /> Programming Languages
+                      <Code2 size={13} />
+                      Programming Languages
                     </h2>
 
                     <div className="grid grid-cols-2 gap-1.5 text-[10px]">
                       {RESUME_DATA.programmingLanguages.map((lang, idx) => (
-                        <div key={idx} className="flex items-center justify-between bg-[#F1EAD5] p-2 rounded-lg border border-[#B4532A]/20 print-box-padding">
-                          <span className="text-black font-semibold truncate pr-1">{lang.name}</span>
+                        <div
+                          key={idx}
+                          className="flex items-center justify-between bg-[#F1EAD5] p-2 rounded-lg border border-[#B4532A]/20 print-box-padding"
+                        >
+                          <span className="text-black font-semibold truncate pr-1">
+                            {lang.name}
+                          </span>
+
                           <div className="flex gap-1 shrink-0">
                             {[1, 2, 3, 4, 5].map((step) => (
                               <div
@@ -481,14 +549,15 @@ export default function ResumePage() {
 
               </div>
 
-              {/* Right Column */}
+              {/* RIGHT COLUMN */}
               <div className="lg:col-span-5 space-y-3.5 print-compact-gap">
-                
-                {/* Tech Stack */}
+
+                {/* TECHNICAL STACK */}
                 {(filter === "all" || filter === "skills") && (
                   <section className="space-y-1.5">
                     <h2 className="text-xs font-mono uppercase tracking-widest text-[#B4532A] font-bold flex items-center gap-1.5 border-b border-[#B4532A]/20 pb-1">
-                      <Code2 size={13} /> Technical Stack
+                      <Code2 size={13} />
+                      Technical Stack
                     </h2>
 
                     <div className="flex flex-wrap gap-1.5">
@@ -504,61 +573,73 @@ export default function ResumePage() {
                   </section>
                 )}
 
-                {/* Achievements */}
+                {/* ACHIEVEMENTS */}
                 {(filter === "all" || filter === "experience") && (
                   <section className="space-y-1.5">
                     <h2 className="text-xs font-mono uppercase tracking-widest text-[#B4532A] font-bold flex items-center gap-1.5 border-b border-[#B4532A]/20 pb-1">
-                      <Award size={13} /> Engineering Achievements
+                      <Award size={13} />
+                      Engineering Achievements
                     </h2>
 
                     <div className="space-y-1.5">
                       {RESUME_DATA.achievements.map((ach, idx) => (
-                        <div key={idx} className="space-y-0.5 bg-[#F1EAD5] p-2 rounded-xl border border-[#B4532A]/20 print-box-padding">
+                        <div
+                          key={idx}
+                          className="space-y-0.5 bg-[#F1EAD5] p-2 rounded-xl border border-[#B4532A]/20 print-box-padding"
+                        >
                           <h3 className="text-[11px] font-bold text-black flex items-center gap-1">
-                            <span className="text-[#B4532A] print-icon-teal">âš¡</span> {ach.title}
+                            <span className="text-[#B4532A] print-icon-teal">
+                              ⚡
+                            </span>
+                            {ach.title}
                           </h3>
-                          <p className="text-[10px] text-black leading-relaxed print-text-shrink">{ach.description}</p>
+
+                          <p className="text-[10px] text-black leading-relaxed print-text-shrink">
+                            {ach.description}
+                          </p>
                         </div>
                       ))}
                     </div>
                   </section>
                 )}
 
-                {/* Education */}
+                {/* EDUCATION */}
                 {(filter === "all" || filter === "experience") && (
                   <section className="space-y-1.5">
                     <h2 className="text-xs font-mono uppercase tracking-widest text-[#B4532A] font-bold flex items-center gap-1.5 border-b border-[#B4532A]/20 pb-1">
-                      <GraduationCap size={13} /> Education
+                      <GraduationCap size={13} />
+                      Education
                     </h2>
 
                     {RESUME_DATA.education.map((edu, idx) => (
-                      <div key={idx} className="bg-[#F1EAD5] p-2 rounded-xl border border-[#B4532A]/20 print-box-padding">
+                      <div
+                        key={idx}
+                        className="bg-[#F1EAD5] p-2 rounded-xl border border-[#B4532A]/20 print-box-padding"
+                      >
                         <div className="flex justify-between items-baseline">
-                          <h3 className="text-xs font-bold text-black">{edu.degree}</h3>
-                          <span className="text-[9px] font-mono text-black font-medium">{edu.period}</span>
+                          <h3 className="text-xs font-bold text-black">
+                            {edu.degree}
+                          </h3>
+
+                          <span className="text-[9px] font-mono text-black font-medium">
+                            {edu.period}
+                          </span>
                         </div>
-                        <p className="text-[10px] text-black font-medium mt-0.5">{edu.institution} â€¢ {edu.location}</p>
+
+                        <p className="text-[10px] text-black font-medium mt-0.5">
+                          {edu.institution} • {edu.location}
+                        </p>
                       </div>
                     ))}
                   </section>
                 )}
 
               </div>
-
             </div>
-
-            {/* Footer */}
-            <footer className="print-footer border-t border-[#B4532A]/20 py-2 px-4 text-center font-mono text-[9px] text-black bg-[#F1EAD5] mt-auto">
-              Designed & Executed by {SITE_CONFIG.name} â€” Full Stack Engineer
-            </footer>
 
           </motion.main>
         </div>
       </div>
-
     </div>
   );
 }
-
-
-

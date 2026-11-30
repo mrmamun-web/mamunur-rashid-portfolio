@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 /* 🌙 Default / Dark Theme */
 :root,
@@ -1328,22 +1328,7 @@ html[data-portfolio-theme="dark"] .portfolio-shell {
 }
 
 
-/* SIDEBAR - DEEP FOREST GREEN ACCENT */
-.portfolio-sidebar {
-  --portfolio-accent: #315C50;
-}
-
-.portfolio-sidebar__intro-accent {
-  color: #315C50;
-}
-
-.portfolio-sidebar__socials a:hover,
-.portfolio-sidebar__quick-links a:hover {
-  color: #315C50;
-}
-
-
-/* SIDEBAR - BURNT TERRACOTTA ACCENT */
+/* FINAL SIDEBAR DESIGN */
 .portfolio-sidebar {
   --portfolio-accent: #B4532A;
 }
@@ -1357,9 +1342,6 @@ html[data-portfolio-theme="dark"] .portfolio-shell {
   color: #B4532A;
 }
 
-
-
-/* FINAL SIDEBAR WIDTH OVERRIDE */
 @media (min-width: 769px) {
   .portfolio-shell {
     --sidebar-width: 340px !important;
@@ -1373,96 +1355,27 @@ html[data-portfolio-theme="dark"] .portfolio-shell {
     width: calc(100% - 340px) !important;
     margin-left: 340px !important;
   }
-}
 
-/* FINAL SIDEBAR CONTENT RIGHT SHIFT */
-@media (min-width: 769px) {
   .portfolio-sidebar__link {
-    padding-left: 20px !important;
+    padding-left: 40px !important;
   }
 
-  .portfolio-sidebar__socials,
-  .portfolio-sidebar__quick-links {
-    padding-left: 8px !important;
-  }
-}
-
-/* SIDEBAR CONTENT MORE RIGHT */
-@media (min-width: 769px) {
-  .portfolio-sidebar__link {
-    padding-left: 28px !important;
-  }
-
-  .portfolio-sidebar__socials,
-  .portfolio-sidebar__quick-links {
-    padding-left: 16px !important;
-  }
-}
-
-/* SIDEBAR CONTENT RIGHT ALIGNMENT */
-@media (min-width: 769px) {
-  .portfolio-sidebar__link {
-    padding-left: 36px !important;
-  }
-
-  .portfolio-sidebar__socials,
-  .portfolio-sidebar__quick-links {
+  .portfolio-sidebar__socials {
     padding-left: 24px !important;
   }
-}
 
-/* SIDEBAR CONTENT RIGHT ALIGNMENT */
-@media (min-width: 769px) {
-  .portfolio-sidebar__link {
-    padding-left: 36px !important;
-  }
-
-  .portfolio-sidebar__socials,
   .portfolio-sidebar__quick-links {
-    padding-left: 24px !important;
-  }
-}
-
-/* FORCE SIDEBAR CONTENT TO THE RIGHT */
-@media (min-width: 769px) {
-  .portfolio-sidebar__nav {
-    transform: translateX(30px) !important;
-  }
-
-  .portfolio-sidebar__bottom {
-    transform: translateX(30px) !important;
-  }
-}
-
-/* SIDEBAR CONTENT POSITION ADJUSTMENT */
-@media (min-width: 769px) {
-  .portfolio-sidebar__nav {
-    transform: translateX(0px) !important;
-  }
-
-  .portfolio-sidebar__bottom {
-    transform: translateX(0px) !important;
-  }
-}
-
-
-/* QUICK LINKS RIGHT SHIFT */
-@media (min-width: 769px) {
-  .portfolio-sidebar__quick-links {
-    padding-left: 36px !important;
-  }
-}
-
- /* QUICK LINKS ALIGN RIGHT */
-@media (min-width: 769px) {
-  .portfolio-sidebar__quick-links {
+    width: 100% !important;
     justify-content: flex-end !important;
     padding-left: 0 !important;
     padding-right: 8px !important;
-    width: 100% !important;
+  }
+
+  .portfolio-sidebar__nav,
+  .portfolio-sidebar__bottom {
+    transform: none !important;
   }
 }
-
 /* MOBILE HAMBURGER NAVIGATION */
 .portfolio-mobile-bar,
 .portfolio-mobile-overlay {
@@ -1711,3 +1624,20 @@ body {
     border-radius: 0 !important;
 }
 /* ===== END SCROLLBAR EDGE ALIGNMENT ===== */
+
+
+/* DESKTOP SOCIAL ICON POSITION */
+@media (min-width: 769px) {
+    .portfolio-sidebar__socials {
+        padding-left: 32px !important;
+    }
+}
+
+/* MOBILE SOCIAL LINKS - SLIGHT RIGHT SHIFT */
+@media (max-width: 768px) {
+  .portfolio-sidebar__socials {
+    transform: translateX(10px) !important;
+  }
+}
+
+
