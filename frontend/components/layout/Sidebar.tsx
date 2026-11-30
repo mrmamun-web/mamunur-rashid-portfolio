@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -288,10 +288,7 @@ export default function Sidebar() {
           <div className="portfolio-sidebar__actions self-center flex items-center gap-2">
             <RobotMascot />
 
-            <span
-              className="portfolio-sidebar__status"
-              title="Available for work"
-            />
+            
           </div>
         </div>
 
