@@ -248,7 +248,10 @@ export default function Sidebar() {
           onClick={() => navigateTo("brief")}
           aria-label="Go to home"
         >
-          <DeveloperLogo />
+          <div className="flex items-center gap-2">
+            <DeveloperLogo />
+            <RobotMascot />
+          </div>
         </button>
 
         <button
