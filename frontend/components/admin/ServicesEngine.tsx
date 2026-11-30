@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, Star } from "lucide-react";
@@ -88,10 +88,10 @@ export default function ServicesEngine({ onChanged }: { onChanged?: () => void }
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-gray-400">{s.icon_name}</span>
-                  {s.highlight && <Star className="w-4 h-4 text-[#00FFC2] fill-[#00FFC2]" />}
+                  {s.highlight && <Star className="w-4 h-4 text-[#B4532A] fill-[#B4532A]" />}
                 </div>
                 <h3 className="text-white font-semibold font-space-grotesk">{s.title}</h3>
-                <p className="text-xs font-mono text-[#00FFC2] mb-2">{s.tagline}</p>
+                <p className="text-xs font-mono text-[#B4532A] mb-2">{s.tagline}</p>
                 <p className="text-sm text-gray-400 line-clamp-3">{s.description}</p>
               </div>
               <div className="flex justify-end gap-2 pt-3 mt-3 border-t border-white/10">
@@ -114,7 +114,7 @@ export default function ServicesEngine({ onChanged }: { onChanged?: () => void }
           <Field label="Tech Stack (comma-separated)"><TextInput value={form.tech_stack || ""} onChange={(e) => setForm({ ...form, tech_stack: e.target.value })} /></Field>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Field label="Icon">
-              <select value={form.icon_name || "Layers"} onChange={(e) => setForm({ ...form, icon_name: e.target.value })} className="w-full bg-[#111111] border border-white/10 focus:border-[#00FFC2] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
+              <select value={form.icon_name || "Layers"} onChange={(e) => setForm({ ...form, icon_name: e.target.value })} className="w-full bg-[#111111] border border-white/10 focus:border-[#B4532A] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
                 {ICONS.map((i) => <option key={i} value={i}>{i}</option>)}
               </select>
             </Field>
@@ -122,15 +122,16 @@ export default function ServicesEngine({ onChanged }: { onChanged?: () => void }
             <Field label="Slug (auto if blank)"><TextInput value={form.slug || ""} onChange={(e) => setForm({ ...form, slug: e.target.value })} /></Field>
           </div>
           <label className="flex items-center gap-2 text-sm text-gray-300">
-            <input type="checkbox" checked={!!form.highlight} onChange={(e) => setForm({ ...form, highlight: e.target.checked })} className="accent-[#00FFC2]" />
+            <input type="checkbox" checked={!!form.highlight} onChange={(e) => setForm({ ...form, highlight: e.target.checked })} className="accent-[#B4532A]" />
             Highlight (feature this card wider)
           </label>
           <div className="flex justify-end gap-2 pt-2">
             <GhostButton onClick={() => setOpen(false)}>Cancel</GhostButton>
-            <PrimaryButton type="submit" disabled={saving}>{saving ? "Saving…" : "Save Service"}</PrimaryButton>
+            <PrimaryButton type="submit" disabled={saving}>{saving ? "Savingâ€¦" : "Save Service"}</PrimaryButton>
           </div>
         </form>
       </Modal>
     </div>
   );
 }
+

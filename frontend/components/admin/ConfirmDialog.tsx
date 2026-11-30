@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { createContext, useCallback, useContext, useState, ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -77,7 +77,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                   onClick={() => close(true)}
                   className={`flex-1 py-2.5 rounded-xl text-sm font-semibold transition ${
                     opts.danger === false
-                      ? "bg-[#00FFC2] text-black hover:shadow-[0_0_20px_rgba(0,255,194,0.35)]"
+                      ? "bg-[#B4532A] text-black hover:shadow-[0_0_20px_rgba(180,83,42,0.35)]"
                       : "bg-red-500 text-white hover:bg-red-600"
                   }`}
                 >
@@ -91,3 +91,4 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
     </ConfirmContext.Provider>
   );
 }
+

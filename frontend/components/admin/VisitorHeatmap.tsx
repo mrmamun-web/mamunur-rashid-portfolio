@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import type { CountryCount } from "@/lib/types";
 import { Globe2 } from "lucide-react";
@@ -9,9 +9,9 @@ export default function VisitorHeatmap({ data }: { data: CountryCount[] }) {
   const max = top.reduce((m, c) => Math.max(m, c.count), 0) || 1;
 
   return (
-    <div className="bg-[#080a10]/90 border border-white/10 rounded-2xl p-5">
+    <div className="bg-[#141414]/90 border border-white/10 rounded-2xl p-5">
       <div className="flex items-center gap-2 mb-5 text-sm font-semibold text-white">
-        <Globe2 className="w-4 h-4 text-[#00FFC2]" />
+        <Globe2 className="w-4 h-4 text-[#B4532A]" />
         Visitor Geography
       </div>
       {top.length === 0 ? (
@@ -31,7 +31,7 @@ export default function VisitorHeatmap({ data }: { data: CountryCount[] }) {
               </div>
               <div className="w-full h-2 rounded-full bg-white/5 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-[#00FFC2] shadow-[0_0_8px_#00FFC2]"
+                  className="h-full rounded-full bg-[#B4532A] shadow-[0_0_8px_#B4532A]"
                   style={{ width: `${Math.max(6, (c.count / max) * 100)}%` }}
                 />
               </div>
@@ -53,3 +53,4 @@ function flag(code: string): string {
     A + (up.charCodeAt(1) - 65)
   );
 }
+

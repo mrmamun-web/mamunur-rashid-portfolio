@@ -115,15 +115,15 @@ export default function BlogManager({ onChanged }: { onChanged?: () => void }) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={x.hero_image_url} alt="" className="w-16 h-16 rounded-xl object-cover border border-white/10 shrink-0" />
                 ) : (
-                  <div className="p-2.5 rounded-xl bg-[#00FFC2]/10 border border-[#00FFC2]/20 text-[#00FFC2] h-fit"><Newspaper className="w-5 h-5" /></div>
+                  <div className="p-2.5 rounded-xl bg-[#B4532A]/10 border border-[#B4532A]/20 text-[#B4532A] h-fit"><Newspaper className="w-5 h-5" /></div>
                 )}
                 <div className="min-w-0">
                   <h3 className="text-white font-semibold font-space-grotesk truncate">{x.title}</h3>
-                  <p className="text-[11px] text-[#00FFC2] font-mono mt-0.5 truncate">/blog/{x.slug}</p>
+                  <p className="text-[11px] text-[#B4532A] font-mono mt-0.5 truncate">/blog/{x.slug}</p>
                   <p className="text-sm text-gray-400 mt-1.5 line-clamp-2 max-w-2xl">{x.excerpt}</p>
                   <div className="flex items-center gap-2 mt-2">
                     {!x.published && <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">DRAFT</span>}
-                    <a href={`/blog/${x.slug}`} target="_blank" rel="noreferrer" className="text-[11px] font-mono text-gray-500 hover:text-[#00FFC2] inline-flex items-center gap-1">
+                    <a href={`/blog/${x.slug}`} target="_blank" rel="noreferrer" className="text-[11px] font-mono text-gray-500 hover:text-[#B4532A] inline-flex items-center gap-1">
                       View <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
@@ -171,12 +171,12 @@ export default function BlogManager({ onChanged }: { onChanged?: () => void }) {
             </div>
 
             {uploadedUrl && (
-              <div className="flex items-center gap-2 rounded-lg bg-[#00FFC2]/5 border border-[#00FFC2]/30 px-3 py-2">
-                <span className="text-[11px] font-mono text-[#00FFC2] truncate flex-1">{uploadedUrl}</span>
+              <div className="flex items-center gap-2 rounded-lg bg-[#B4532A]/5 border border-[#B4532A]/30 px-3 py-2">
+                <span className="text-[11px] font-mono text-[#B4532A] truncate flex-1">{uploadedUrl}</span>
                 <button type="button" onClick={copyLink} className="p-1.5 rounded-md hover:bg-white/10 text-gray-300" title="Copy link">
-                  {copied ? <Check className="w-4 h-4 text-[#00FFC2]" /> : <Copy className="w-4 h-4" />}
+                  {copied ? <Check className="w-4 h-4 text-[#B4532A]" /> : <Copy className="w-4 h-4" />}
                 </button>
-                <button type="button" onClick={() => set("hero_image_url", uploadedUrl)} className="text-[11px] font-mono px-2 py-1 rounded-md bg-[#00FFC2] text-black font-bold">
+                <button type="button" onClick={() => set("hero_image_url", uploadedUrl)} className="text-[11px] font-mono px-2 py-1 rounded-md bg-[#B4532A] text-black font-bold">
                   Use ↓
                 </button>
               </div>
@@ -240,7 +240,7 @@ export default function BlogManager({ onChanged }: { onChanged?: () => void }) {
           </div>
 
           <label className="flex items-center gap-2 text-sm text-gray-300">
-            <input type="checkbox" checked={!!form.published} onChange={(e) => set("published", e.target.checked)} className="accent-[#00FFC2]" />
+            <input type="checkbox" checked={!!form.published} onChange={(e) => set("published", e.target.checked)} className="accent-[#B4532A]" />
             Published (visible on the live site)
           </label>
 
@@ -253,3 +253,4 @@ export default function BlogManager({ onChanged }: { onChanged?: () => void }) {
     </div>
   );
 }
+

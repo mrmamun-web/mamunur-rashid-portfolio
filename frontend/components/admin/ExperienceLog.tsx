@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, Briefcase } from "lucide-react";
@@ -79,12 +79,12 @@ export default function ExperienceLog({ onChanged }: { onChanged?: () => void })
           {items.map((x) => (
             <Panel key={x.id} className="flex items-start justify-between gap-4">
               <div className="flex gap-4">
-                <div className="p-2.5 rounded-xl bg-[#00FFC2]/10 border border-[#00FFC2]/20 text-[#00FFC2] h-fit"><Briefcase className="w-5 h-5" /></div>
+                <div className="p-2.5 rounded-xl bg-[#B4532A]/10 border border-[#B4532A]/20 text-[#B4532A] h-fit"><Briefcase className="w-5 h-5" /></div>
                 <div>
                   <h3 className="text-white font-semibold font-space-grotesk">{x.role}</h3>
-                  <p className="text-sm text-[#00FFC2] font-mono">{x.company}</p>
+                  <p className="text-sm text-[#B4532A] font-mono">{x.company}</p>
                   <p className="text-[11px] text-gray-500 font-mono mt-0.5">
-                    {x.start_date} → {x.is_current ? "Present" : x.end_date || "—"}
+                    {x.start_date} â†’ {x.is_current ? "Present" : x.end_date || "â€”"}
                   </p>
                   <p className="text-sm text-gray-400 mt-2 line-clamp-2 max-w-2xl">{x.description}</p>
                 </div>
@@ -109,16 +109,17 @@ export default function ExperienceLog({ onChanged }: { onChanged?: () => void })
             <Field label="End Date"><TextInput type="date" disabled={!!form.is_current} value={form.end_date || ""} onChange={(e) => setForm({ ...form, end_date: e.target.value })} /></Field>
           </div>
           <label className="flex items-center gap-2 text-sm text-gray-300">
-            <input type="checkbox" checked={!!form.is_current} onChange={(e) => setForm({ ...form, is_current: e.target.checked })} className="accent-[#00FFC2]" />
+            <input type="checkbox" checked={!!form.is_current} onChange={(e) => setForm({ ...form, is_current: e.target.checked })} className="accent-[#B4532A]" />
             Currently working here
           </label>
           <Field label="Description"><TextArea rows={4} value={form.description || ""} onChange={(e) => setForm({ ...form, description: e.target.value })} /></Field>
           <div className="flex justify-end gap-2 pt-2">
             <GhostButton onClick={() => setOpen(false)}>Cancel</GhostButton>
-            <PrimaryButton type="submit" disabled={saving}>{saving ? "Saving…" : "Save Experience"}</PrimaryButton>
+            <PrimaryButton type="submit" disabled={saving}>{saving ? "Savingâ€¦" : "Save Experience"}</PrimaryButton>
           </div>
         </form>
       </Modal>
     </div>
   );
 }
+

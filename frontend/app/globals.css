@@ -1,6 +1,6 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
-/* 🌙 Default / Dark Theme */
+/* ðŸŒ™ Default / Dark Theme */
 :root,
 .dark,
 [data-theme="dark"] {
@@ -19,7 +19,7 @@
   --color-border: #1c1c22;
   --color-border-hover: #2a2a33;
 
-  /* Section tokens — DARK values are the exact current hex (dark stays identical) */
+  /* Section tokens â€” DARK values are the exact current hex (dark stays identical) */
   --sec-bg: #030303;
   --sec-bg-2: #050505;
   --panel: #090909;
@@ -60,7 +60,7 @@
   --text-primary: #10201F;        /* dark navy, not pure black */
   --text-secondary: #4C5C5F;
   --accent: #0E9E85;              /* deepened mint for contrast on white */
-  --btn-primary-bg: #10201F;      /* navy fill on light — ties the theme together */
+  --btn-primary-bg: #10201F;      /* navy fill on light â€” ties the theme together */
   --btn-primary-text: #5EEAD4;
   --tag-bg: #DFF5F0;
   --tag-text: #0E7D6A;
@@ -100,7 +100,7 @@ main > section + section {
   border-top: 1px solid var(--border, #1E3339);
 }
 
-/* 🎨 Tailwind v4 Theme Variables Mapping */
+/* ðŸŽ¨ Tailwind v4 Theme Variables Mapping */
 @theme {
   --color-bg: var(--color-background);
   --color-surface: var(--color-surface);
@@ -118,7 +118,7 @@ main > section + section {
   --color-border-hover: var(--color-border-hover);
 }
 
-/* 🌐 Base Styles */
+/* ðŸŒ Base Styles */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -135,7 +135,7 @@ main > section + section {
   }
 }
 
-/* 🎛️ Custom Scrollbar */
+/* ðŸŽ›ï¸ Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -153,7 +153,7 @@ main > section + section {
   background: var(--color-accent);
 }
 
-/* ✨ Glow & Selection Effects */
+/* âœ¨ Glow & Selection Effects */
 .text-glow {
   text-shadow: 0 0 20px var(--color-accent-glow);
 }
@@ -163,7 +163,7 @@ main > section + section {
   color: #000000;
 }
 
-/* 🎚️ Value Calculator range sliders */
+/* ðŸŽšï¸ Value Calculator range sliders */
 .mrp-range {
   -webkit-appearance: none;
   appearance: none;
@@ -192,7 +192,7 @@ main > section + section {
   cursor: pointer;
 }
 
-/* 💬 Testimonials — dual-row infinite marquee
+/* ðŸ’¬ Testimonials â€” dual-row infinite marquee
    Smooth, GPU-accelerated, pointer-controlled pause/resume. */
 
 @keyframes mrp-marquee-left {
@@ -260,7 +260,7 @@ main > section + section {
   }
 }
 
-/* 📝 Admin-authored blog HTML — readable typography on the dark blog theme */
+/* ðŸ“ Admin-authored blog HTML â€” readable typography on the dark blog theme */
 .blog-content {
   color: var(--color-text-secondary, #9FB4B2);
   font-family: var(--font-body), system-ui, sans-serif;
@@ -1641,3 +1641,125 @@ body {
 }
 
 
+
+/* ==========================================
+   ADMIN PANEL â€” LIGHT CREAM THEME
+   ========================================== */
+
+.admin-theme-root {
+  --admin-bg: #F7F3E8;
+  --admin-surface: #F7F3E8;
+  --admin-surface-alt: #F7F3E8;
+  --admin-text: #171717;
+  --admin-text-secondary: #625D58;
+  --admin-accent: #B4532A;
+  --admin-border: #E6DCC8;
+
+  background: var(--admin-bg) !important;
+  color: var(--admin-text) !important;
+  color-scheme: light;
+}
+
+.admin-theme-root,
+.admin-theme-root * {
+  scrollbar-color: #C9B9A5 #F1EBDD;
+}
+
+.admin-theme-root [class*="bg-[#0"],
+.admin-theme-root [class*="bg-[#1"],
+.admin-theme-root [class*="bg-[#080"],
+.admin-theme-root [class*="bg-[#090"],
+.admin-theme-root [class*="bg-[#111"],
+.admin-theme-root [class*="bg-[#141"],
+.admin-theme-root [class*="bg-[#171"],
+.admin-theme-root [class*="bg-[#1a"],
+.admin-theme-root [class*="bg-black"],
+.admin-theme-root [class*="bg-white/"],
+.admin-theme-root [class*="bg-gray-"],
+.admin-theme-root [class*="bg-slate-"] {
+  background-color: var(--admin-bg) !important;
+}
+
+.admin-theme-root [class*="text-white"],
+.admin-theme-root [class*="text-gray-100"],
+.admin-theme-root [class*="text-gray-200"],
+.admin-theme-root [class*="text-gray-300"],
+.admin-theme-root [class*="text-gray-400"],
+.admin-theme-root [class*="text-gray-500"],
+.admin-theme-root [class*="text-slate-"] {
+  color: var(--admin-text) !important;
+}
+
+.admin-theme-root [class*="border-white/"],
+.admin-theme-root [class*="border-gray-"],
+.admin-theme-root [class*="border-slate-"] {
+  border-color: var(--admin-border) !important;
+}
+
+.admin-theme-root input,
+.admin-theme-root textarea,
+.admin-theme-root select {
+  background-color: var(--admin-bg) !important;
+  color: var(--admin-text) !important;
+  border-color: var(--admin-border) !important;
+}
+
+.admin-theme-root input::placeholder,
+.admin-theme-root textarea::placeholder {
+  color: #92877B !important;
+}
+
+.admin-theme-root input:focus,
+.admin-theme-root textarea:focus,
+.admin-theme-root select:focus {
+  border-color: var(--admin-accent) !important;
+  outline-color: var(--admin-accent) !important;
+}
+
+.admin-theme-root button:focus-visible,
+.admin-theme-root a:focus-visible {
+  outline-color: var(--admin-accent) !important;
+}
+
+.admin-theme-root [class*="text-[#B4532A]"],
+.admin-theme-root [class*="text-[#B4532A]/"] {
+  color: var(--admin-accent) !important;
+}
+
+.admin-theme-root [class*="border-[#B4532A]"] {
+  border-color: var(--admin-accent) !important;
+}
+
+.admin-theme-root [class*="bg-[#B4532A]"] {
+  background-color: var(--admin-accent) !important;
+  color: #FFFFFF !important;
+}
+
+.admin-theme-root table th,
+.admin-theme-root table td {
+  border-color: var(--admin-border);
+}
+
+.admin-theme-root .custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--admin-bg);
+}
+
+.admin-theme-root .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #C9B9A5;
+  border-radius: 8px;
+}
+
+.admin-theme-root ::selection {
+  background: var(--admin-accent);
+  color: white;
+}
+
+
+
+/* Analytics Center - light theme panels */
+.admin-theme-root .analytics-panel-solid {
+  background-color: #F7F3E8 !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  border-color: #E6DCC8 !important;
+}

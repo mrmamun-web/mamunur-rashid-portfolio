@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, Link2 } from "lucide-react";
@@ -126,11 +126,11 @@ export default function CaseStudyBuilder({ onChanged }: { onChanged?: () => void
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="text-white font-semibold font-space-grotesk">{c.title}</h3>
-                    <p className="text-xs font-mono text-[#00FFC2]">{c.subtitle}</p>
+                    <p className="text-xs font-mono text-[#B4532A]">{c.subtitle}</p>
                     <p className="text-[11px] font-mono text-gray-500 mt-1">/{c.slug}</p>
                   </div>
                   <div className="flex gap-2 shrink-0">
-                    {c.github_repo_url && <a href={c.github_repo_url} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-[#00FFC2] pt-1"><Link2 className="w-4 h-4" /></a>}
+                    {c.github_repo_url && <a href={c.github_repo_url} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-[#B4532A] pt-1"><Link2 className="w-4 h-4" /></a>}
                     <GhostButton onClick={() => openEdit(c)} title="Edit"><Pencil className="w-4 h-4" /></GhostButton>
                     <GhostButton onClick={() => remove(c.id)} title="Delete" className="hover:!border-red-500/50 hover:!text-red-400"><Trash2 className="w-4 h-4" /></GhostButton>
                   </div>
@@ -140,7 +140,7 @@ export default function CaseStudyBuilder({ onChanged }: { onChanged?: () => void
                   <div className="grid grid-cols-2 gap-2 mt-3">
                     {metrics.slice(0, 4).map((m, i) => (
                       <div key={i} className="rounded-lg bg-white/5 border border-white/10 px-3 py-2">
-                        <div className="text-[#00FFC2] font-bold text-sm">{m.value}</div>
+                        <div className="text-[#B4532A] font-bold text-sm">{m.value}</div>
                         <div className="text-[10px] font-mono text-gray-500">{m.label}</div>
                       </div>
                     ))}
@@ -184,10 +184,11 @@ export default function CaseStudyBuilder({ onChanged }: { onChanged?: () => void
           <Field label="Code Snippet"><TextArea rows={5} value={form.code_snippet} onChange={(e) => setForm({ ...form, code_snippet: e.target.value })} className="font-mono !text-xs" /></Field>
           <div className="flex justify-end gap-2 pt-2">
             <GhostButton onClick={() => setOpen(false)}>Cancel</GhostButton>
-            <PrimaryButton type="submit" disabled={saving}>{saving ? "Saving…" : "Save Case Study"}</PrimaryButton>
+            <PrimaryButton type="submit" disabled={saving}>{saving ? "Savingâ€¦" : "Save Case Study"}</PrimaryButton>
           </div>
         </form>
       </Modal>
     </div>
   );
 }
+

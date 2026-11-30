@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { CalendarClock, Mail, Video, AlertTriangle, Info, Trash2, Check, MapPin, Clock, ChevronRight } from "lucide-react";
@@ -9,7 +9,7 @@ import { useConfirm } from "./ConfirmDialog";
 
 const STATES: { key: MeetingState; label: string; color: string }[] = [
   { key: "pending", label: "Pending", color: "#38bdf8" },
-  { key: "completed", label: "Completed", color: "#00FFC2" },
+  { key: "completed", label: "Completed", color: "#B4532A" },
   { key: "closed", label: "Closed", color: "#64748b" },
 ];
 const stateMeta = (s?: string) => STATES.find((x) => x.key === s) || STATES[0];
@@ -73,20 +73,20 @@ export default function MeetingsPanel({
         subtitle="Bookings synced from your Google Calendar (Google Meet)."
       />
 
-      {/* Not configured → setup instructions */}
+      {/* Not configured â†’ setup instructions */}
       {loaded && !configured && (
-        <Panel className="border-[#00FFC2]/20">
+        <Panel className="border-[#B4532A]/20">
           <div className="flex items-start gap-3">
-            <Info className="w-5 h-5 text-[#00FFC2] shrink-0 mt-0.5" />
+            <Info className="w-5 h-5 text-[#B4532A] shrink-0 mt-0.5" />
             <div className="text-sm text-gray-300 space-y-2">
               <p className="text-white font-semibold">Connect your Google Calendar to see bookings here</p>
               <ol className="list-decimal list-inside space-y-1 text-gray-400">
-                <li>Google Calendar → <span className="text-gray-200">Settings</span> → click your calendar on the left.</li>
-                <li>Scroll to <span className="text-gray-200">“Integrate calendar”</span> → copy the <span className="text-[#00FFC2]">Secret address in iCal format</span> URL.</li>
-                <li>In <span className="text-gray-200">Render</span> → your backend → Environment → add
-                  <span className="font-mono text-[#00FFC2]"> GOOGLE_CALENDAR_ICAL_URL</span> = that URL → Save (redeploys).</li>
+                <li>Google Calendar â†’ <span className="text-gray-200">Settings</span> â†’ click your calendar on the left.</li>
+                <li>Scroll to <span className="text-gray-200">â€œIntegrate calendarâ€</span> â†’ copy the <span className="text-[#B4532A]">Secret address in iCal format</span> URL.</li>
+                <li>In <span className="text-gray-200">Render</span> â†’ your backend â†’ Environment â†’ add
+                  <span className="font-mono text-[#B4532A]"> GOOGLE_CALENDAR_ICAL_URL</span> = that URL â†’ Save (redeploys).</li>
               </ol>
-              <p className="text-[11px] text-gray-500">Bookings then appear automatically. Note: Google’s iCal feed can lag a few minutes before new bookings show.</p>
+              <p className="text-[11px] text-gray-500">Bookings then appear automatically. Note: Googleâ€™s iCal feed can lag a few minutes before new bookings show.</p>
             </div>
           </div>
         </Panel>
@@ -98,7 +98,7 @@ export default function MeetingsPanel({
           <div className="flex items-start gap-3 text-sm">
             <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
             <div>
-              <p className="text-red-400 font-semibold">Couldn’t read the calendar feed</p>
+              <p className="text-red-400 font-semibold">Couldnâ€™t read the calendar feed</p>
               <p className="text-gray-400 mt-1 font-mono text-xs break-all">{error}</p>
               <p className="text-gray-500 mt-1 text-xs">Check that GOOGLE_CALENDAR_ICAL_URL on Render is the correct secret iCal URL.</p>
             </div>
@@ -129,7 +129,7 @@ export default function MeetingsPanel({
                     <div className={`p-2.5 rounded-xl border h-fit ${
                       canceled
                         ? "bg-red-500/10 border-red-500/20 text-red-400"
-                        : "bg-[#00FFC2]/10 border-[#00FFC2]/20 text-[#00FFC2]"
+                        : "bg-[#B4532A]/10 border-[#B4532A]/20 text-[#B4532A]"
                     }`}>
                       <CalendarClock className="w-5 h-5" />
                     </div>
@@ -152,7 +152,7 @@ export default function MeetingsPanel({
                       <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-gray-500 mt-1">
                         {m.scheduled_at && <span>{new Date(m.scheduled_at).toLocaleString()}</span>}
                         {m.invitee_email && (
-                          <a href={`mailto:${m.invitee_email}`} className="flex items-center gap-1 hover:text-[#00FFC2]">
+                          <a href={`mailto:${m.invitee_email}`} className="flex items-center gap-1 hover:text-[#B4532A]">
                             <Mail className="w-3 h-3" />{m.invitee_email}
                           </a>
                         )}
@@ -160,7 +160,7 @@ export default function MeetingsPanel({
                       {m.notes && (
                         <p className="text-xs text-gray-500 mt-2 line-clamp-2 max-w-2xl whitespace-pre-wrap">{m.notes}</p>
                       )}
-                      <span className="inline-flex items-center gap-1 text-[10px] font-mono text-gray-600 group-hover/detail:text-[#00FFC2] mt-2 transition-colors">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-mono text-gray-600 group-hover/detail:text-[#B4532A] mt-2 transition-colors">
                         View details <ChevronRight className="w-3 h-3" />
                       </span>
                     </div>
@@ -171,7 +171,7 @@ export default function MeetingsPanel({
                         href={m.meet_link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#00FFC2]/10 border border-[#00FFC2]/30 text-[#00FFC2] text-sm hover:bg-[#00FFC2]/20 transition"
+                        className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#B4532A]/10 border border-[#B4532A]/30 text-[#B4532A] text-sm hover:bg-[#B4532A]/20 transition"
                       >
                         <Video className="w-4 h-4" />
                         <span className="hidden sm:inline">Join Meet</span>
@@ -215,7 +215,7 @@ export default function MeetingsPanel({
         </div>
       )}
 
-      {/* Meeting detail modal — full info + all controls */}
+      {/* Meeting detail modal â€” full info + all controls */}
       <Modal open={!!detail} onClose={() => setDetailId(null)} title={detail?.event_name || "Meeting details"} wide>
         {detail && (() => {
           const canceled = detail.status === "canceled";
@@ -243,7 +243,7 @@ export default function MeetingsPanel({
 
               {detail.invitee_name && row(<CalendarClock className="w-4 h-4" />, "Invitee", detail.invitee_name)}
               {detail.invitee_email && row(<Mail className="w-4 h-4" />, "Email",
-                <a href={`mailto:${detail.invitee_email}`} className="text-[#00FFC2] hover:underline">{detail.invitee_email}</a>)}
+                <a href={`mailto:${detail.invitee_email}`} className="text-[#B4532A] hover:underline">{detail.invitee_email}</a>)}
               {detail.scheduled_at && row(<Clock className="w-4 h-4" />, "Starts", new Date(detail.scheduled_at).toLocaleString())}
               {detail.end_at && row(<Clock className="w-4 h-4" />, "Ends", new Date(detail.end_at).toLocaleString())}
               {detail.location && row(<MapPin className="w-4 h-4" />, "Location", detail.location)}
@@ -256,7 +256,7 @@ export default function MeetingsPanel({
                     href={detail.meet_link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#00FFC2] text-black text-sm font-semibold hover:shadow-[0_0_20px_rgba(0,255,194,0.35)] transition"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#B4532A] text-black text-sm font-semibold hover:shadow-[0_0_20px_rgba(180,83,42,0.35)] transition"
                   >
                     <Video className="w-4 h-4" /> Join Google Meet
                   </a>
@@ -299,3 +299,4 @@ export default function MeetingsPanel({
     </div>
   );
 }
+

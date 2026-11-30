@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
@@ -9,10 +9,7 @@ import DashboardCore from "@/components/admin/DashboardCore";
 import PortfolioCMS from "@/components/admin/PortfolioCMS";
 
 import ExperienceLog from "@/components/admin/ExperienceLog";
-import ServicesEngine from "@/components/admin/ServicesEngine";
-import CaseStudyBuilder from "@/components/admin/CaseStudyBuilder";
 import BlogManager from "@/components/admin/BlogManager";
-import ClientsManager from "@/components/admin/ClientsManager";
 import LeadsCRM from "@/components/admin/LeadsCRM";
 import MeetingsPanel from "@/components/admin/MeetingsPanel";
 import AnalyticsCenter from "@/components/admin/AnalyticsCenter";
@@ -24,7 +21,7 @@ const POLL_MS = 15000; // re-fetch live data every 15s while the tab is visible
 const TAB_KEY = "mrp_admin_tab";
 const VALID_TABS: AdminTab[] = [
   "dashboard", "cms", "experience",
-  "services", "casestudy", "blog", "clients", "crm", "meetings", "analytics", "settings",
+  "blog", "crm", "meetings", "analytics", "settings",
 ];
 
 export default function AdminDashboard() {
@@ -43,16 +40,7 @@ export default function AdminDashboard() {
     setTabState(t);
     try { localStorage.setItem(TAB_KEY, t); } catch { /* ignore */ }
   };
-  // When a notification deep-links to a specific client, open its Manage view.
-  const [focusClientId, setFocusClientId] = useState<number | null>(null);
-  const [focusNonce, setFocusNonce] = useState(0);
-  const handleNavigate = (t: AdminTab, entityId?: number) => {
-    setTab(t);
-    if (t === "clients" && entityId) {
-      setFocusClientId(entityId);
-      setFocusNonce((n) => n + 1);
-    }
-  };
+  const handleNavigate = (t: AdminTab) => setTab(t);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileNav, setMobileNav] = useState(false); // mobile slide-in sidebar
   const [badges, setBadges] = useState<NavBadges>({});
@@ -70,19 +58,16 @@ export default function AdminDashboard() {
     inFlight.current = true;
     setRefreshing(true);
     try {
-      const [experience, services, casestudy, blog, clients, unread, meetings] = await Promise.all([
+      const [experience, blog, unread, meetings] = await Promise.all([
         api.experiences.list().then((r) => r.length).catch(() => 0),
-        api.services.list().then((r) => r.length).catch(() => 0),
-        api.caseStudies.list().then((r) => r.length).catch(() => 0),
         api.blogs.listAll().then((r) => r.length).catch(() => 0),
-        api.clients.list().then((r) => r.length).catch(() => 0),
         api.contact.stats().then((s) => s.unread).catch(() => 0),
         api.meetings.list().then((r) =>
           r.meetings.filter((m) => m.status !== "canceled" && (m.state || "pending") === "pending").length
         ).catch(() => 0),
       ]);
       // The "Messages & Leads" badge shows the UNREAD count, not the total.
-      setBadges({ experience, services, casestudy, blog, clients, crm: unread, meetings });
+      setBadges({ experience, blog, crm: unread, meetings });
       setLastUpdated(new Date());
     } finally {
       setRefreshing(false);
@@ -123,21 +108,20 @@ export default function AdminDashboard() {
 
   if (!ready || !authenticated) {
     return (
-      <div className="h-screen w-screen flex items-center justify-center bg-[#050505] text-[#00FFC2]">
-        <p className="animate-pulse font-mono text-sm">Authenticating…</p>
+      <div className="h-screen w-screen flex items-center justify-center bg-[#0D0D0D] text-[#B4532A]">
+        <p className="animate-pulse font-mono text-sm">Authenticating...</p>
       </div>
     );
   }
 
   const counts = {
     projects: PROJECTS.length,
-    services: badges.services ?? 0,
     meetings: badges.meetings ?? 0,
   };
 
   return (
     <ConfirmProvider>
-    <div className="flex h-[100dvh] w-screen bg-[#050505] text-gray-100 font-sans overflow-hidden">
+    <div className="flex h-[100dvh] w-screen bg-[#0D0D0D] text-gray-100 font-sans overflow-hidden">
       <Sidebar
         active={tab}
         onSelect={setTab}
@@ -167,10 +151,7 @@ export default function AdminDashboard() {
             {tab === "cms" && <PortfolioCMS />}
 
             {tab === "experience" && <ExperienceLog onChanged={loadBadges} />}
-            {tab === "services" && <ServicesEngine onChanged={loadBadges} />}
-            {tab === "casestudy" && <CaseStudyBuilder onChanged={loadBadges} />}
             {tab === "blog" && <BlogManager onChanged={loadBadges} />}
-            {tab === "clients" && <ClientsManager onChanged={loadBadges} focusClientId={focusClientId} focusNonce={focusNonce} />}
             {tab === "crm" && <LeadsCRM onChanged={loadBadges} refreshSignal={tick} />}
             {tab === "meetings" && <MeetingsPanel onChanged={loadBadges} refreshSignal={tick} />}
             {tab === "analytics" && <AnalyticsCenter refreshSignal={tick} />}
@@ -182,6 +163,7 @@ export default function AdminDashboard() {
     </ConfirmProvider>
   );
 }
+
 
 
 

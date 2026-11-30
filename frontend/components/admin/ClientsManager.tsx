@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -127,12 +127,12 @@ export default function ClientsManager({ onChanged, focusClientId, focusNonce }:
     return (
       <div>
         {toast && <div className="mb-4"><StatusToast status={toast} /></div>}
-        <button onClick={() => setSelectedId(null)} className="inline-flex items-center gap-2 text-xs font-mono text-gray-400 hover:text-[#00FFC2] mb-4">
+        <button onClick={() => setSelectedId(null)} className="inline-flex items-center gap-2 text-xs font-mono text-gray-400 hover:text-[#B4532A] mb-4">
           <ArrowLeft className="w-4 h-4" /> All clients
         </button>
         <SectionHeader
           title={c.name}
-          subtitle={[c.company, c.email].filter(Boolean).join(" · ")}
+          subtitle={[c.company, c.email].filter(Boolean).join(" Â· ")}
           action={<PrimaryButton onClick={() => sendLink(c)}><Send className="w-4 h-4" />Email portal link</PrimaryButton>}
         />
 
@@ -147,7 +147,7 @@ export default function ClientsManager({ onChanged, focusClientId, focusNonce }:
               <Field label="Project title"><TextInput value={dForm.project_title || ""} onChange={(e) => setDForm({ ...dForm, project_title: e.target.value })} /></Field>
               <Field label="Status">
                 <select value={dForm.status || "active"} onChange={(e) => setDForm({ ...dForm, status: e.target.value })}
-                  className="w-full bg-[#111111] border border-white/10 focus:border-[#00FFC2] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
+                  className="w-full bg-[#111111] border border-white/10 focus:border-[#B4532A] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
                   <option value="active">Active</option><option value="on_hold">On hold</option><option value="completed">Completed</option>
                 </select>
               </Field>
@@ -155,9 +155,9 @@ export default function ClientsManager({ onChanged, focusClientId, focusNonce }:
             <Field label="Project description"><TextArea rows={3} value={dForm.project_description || ""} onChange={(e) => setDForm({ ...dForm, project_description: e.target.value })} /></Field>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label={`Overall progress: ${dForm.progress || 0}%`}>
-                <input type="range" min={0} max={100} value={dForm.progress || 0} onChange={(e) => setDForm({ ...dForm, progress: Number(e.target.value) })} className="w-full accent-[#00FFC2]" />
+                <input type="range" min={0} max={100} value={dForm.progress || 0} onChange={(e) => setDForm({ ...dForm, progress: Number(e.target.value) })} className="w-full accent-[#B4532A]" />
               </Field>
-              <Field label="Meeting / booking URL"><TextInput value={dForm.meeting_url || ""} onChange={(e) => setDForm({ ...dForm, meeting_url: e.target.value })} placeholder="https://calendar.google.com/…" /></Field>
+              <Field label="Meeting / booking URL"><TextInput value={dForm.meeting_url || ""} onChange={(e) => setDForm({ ...dForm, meeting_url: e.target.value })} placeholder="https://calendar.google.com/â€¦" /></Field>
             </div>
             <Field label="What we need from the client (next steps)"><TextArea rows={2} value={dForm.next_steps || ""} onChange={(e) => setDForm({ ...dForm, next_steps: e.target.value })} /></Field>
             <Field label="Proposal & scope"><TextArea rows={3} value={dForm.proposal_text || ""} onChange={(e) => setDForm({ ...dForm, proposal_text: e.target.value })} /></Field>
@@ -167,7 +167,7 @@ export default function ClientsManager({ onChanged, focusClientId, focusNonce }:
           <Panel className="space-y-3">
             <h3 className="text-sm font-semibold text-white">Milestones</h3>
             <div className="flex gap-2">
-              <TextInput value={msTitle} onChange={(e) => setMsTitle(e.target.value)} placeholder="Add a milestone…" onKeyDown={(e) => { if (e.key === "Enter") addMilestone(); }} />
+              <TextInput value={msTitle} onChange={(e) => setMsTitle(e.target.value)} placeholder="Add a milestoneâ€¦" onKeyDown={(e) => { if (e.key === "Enter") addMilestone(); }} />
               <GhostButton onClick={addMilestone}><Plus className="w-4 h-4" /></GhostButton>
             </div>
             {detail.milestones.length === 0 ? <p className="text-xs text-gray-500 font-mono">None yet.</p> : (
@@ -175,7 +175,7 @@ export default function ClientsManager({ onChanged, focusClientId, focusNonce }:
                 {detail.milestones.map((m) => (
                   <li key={m.id} className="flex items-center justify-between gap-2 bg-white/[0.02] border border-white/5 rounded-lg px-3 py-2">
                     <button onClick={() => cycleMilestone(m)} className="flex items-center gap-2 text-left min-w-0" title="Click to change status">
-                      {m.status === "done" ? <CheckCircle2 className="w-4 h-4 text-[#00FFC2] shrink-0" /> : m.status === "in_progress" ? <Clock className="w-4 h-4 text-yellow-400 shrink-0" /> : <Circle className="w-4 h-4 text-gray-500 shrink-0" />}
+                      {m.status === "done" ? <CheckCircle2 className="w-4 h-4 text-[#B4532A] shrink-0" /> : m.status === "in_progress" ? <Clock className="w-4 h-4 text-yellow-400 shrink-0" /> : <Circle className="w-4 h-4 text-gray-500 shrink-0" />}
                       <span className={`text-sm truncate ${m.status === "done" ? "text-gray-500 line-through" : "text-white"}`}>{m.title}</span>
                     </button>
                     <button onClick={() => delMilestone(m)} className="text-gray-500 hover:text-red-400 shrink-0"><Trash2 className="w-4 h-4" /></button>
@@ -200,7 +200,7 @@ export default function ClientsManager({ onChanged, focusClientId, focusNonce }:
                     <span className="text-sm text-white truncate">{i.title}</span>
                     <div className="flex items-center gap-2 shrink-0">
                       <span className="text-sm font-bold tabular-nums text-white">${i.amount.toLocaleString()}</span>
-                      <button onClick={() => toggleInvoice(i)} className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${i.status === "paid" ? "bg-[#00FFC2]/15 text-[#00FFC2]" : "bg-yellow-500/10 text-yellow-400"}`}>{i.status.toUpperCase()}</button>
+                      <button onClick={() => toggleInvoice(i)} className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${i.status === "paid" ? "bg-[#B4532A]/15 text-[#B4532A]" : "bg-yellow-500/10 text-yellow-400"}`}>{i.status.toUpperCase()}</button>
                       <button onClick={() => delInvoice(i)} className="text-gray-500 hover:text-red-400"><Trash2 className="w-4 h-4" /></button>
                     </div>
                   </li>
@@ -214,7 +214,7 @@ export default function ClientsManager({ onChanged, focusClientId, focusNonce }:
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold text-white">Deliverables</h3>
               <input ref={fileRef} type="file" hidden onChange={(e) => uploadFile(e.target.files?.[0])} />
-              <GhostButton onClick={() => fileRef.current?.click()} disabled={uploading}><Upload className="w-4 h-4" />{uploading ? "Uploading…" : "Upload"}</GhostButton>
+              <GhostButton onClick={() => fileRef.current?.click()} disabled={uploading}><Upload className="w-4 h-4" />{uploading ? "Uploadingâ€¦" : "Upload"}</GhostButton>
             </div>
             {detail.files.length === 0 ? <p className="text-xs text-gray-500 font-mono">No files.</p> : (
               <ul className="space-y-2">
@@ -222,7 +222,7 @@ export default function ClientsManager({ onChanged, focusClientId, focusNonce }:
                   <li key={f.id} className="flex items-center justify-between gap-2 bg-white/[0.02] border border-white/5 rounded-lg px-3 py-2">
                     <span className="text-sm text-white truncate">{f.filename}</span>
                     <div className="flex items-center gap-2 shrink-0">
-                      <button onClick={() => downloadPortalFile(f.id, f.filename)} className="text-gray-400 hover:text-[#00FFC2]"><Download className="w-4 h-4" /></button>
+                      <button onClick={() => downloadPortalFile(f.id, f.filename)} className="text-gray-400 hover:text-[#B4532A]"><Download className="w-4 h-4" /></button>
                       <button onClick={() => delFile(f.id)} className="text-gray-500 hover:text-red-400"><Trash2 className="w-4 h-4" /></button>
                     </div>
                   </li>
@@ -236,7 +236,7 @@ export default function ClientsManager({ onChanged, focusClientId, focusNonce }:
             <h3 className="text-sm font-semibold text-white">Post an update</h3>
             <div className="grid grid-cols-1 sm:grid-cols-[1fr_2fr_auto] gap-2 items-start">
               <TextInput value={upTitle} onChange={(e) => setUpTitle(e.target.value)} placeholder="Title (optional)" />
-              <TextInput value={upBody} onChange={(e) => setUpBody(e.target.value)} placeholder="Update message…" />
+              <TextInput value={upBody} onChange={(e) => setUpBody(e.target.value)} placeholder="Update messageâ€¦" />
               <GhostButton onClick={addUpdate}><Plus className="w-4 h-4" />Post</GhostButton>
             </div>
             {detail.updates.length > 0 && (
@@ -244,10 +244,10 @@ export default function ClientsManager({ onChanged, focusClientId, focusNonce }:
                 {detail.updates.map((u) => {
                   const fromClient = u.author === "client";
                   return (
-                    <li key={u.id} className={`flex items-start justify-between gap-2 rounded-lg px-3 py-2 border ${fromClient ? "bg-[#00FFC2]/5 border-[#00FFC2]/30" : "bg-white/[0.02] border-white/5"}`}>
+                    <li key={u.id} className={`flex items-start justify-between gap-2 rounded-lg px-3 py-2 border ${fromClient ? "bg-[#B4532A]/5 border-[#B4532A]/30" : "bg-white/[0.02] border-white/5"}`}>
                       <div className="min-w-0">
-                        <span className={`text-[10px] font-mono uppercase tracking-wider ${fromClient ? "text-[#00FFC2]" : "text-gray-500"}`}>
-                          {fromClient ? "↩ Client reply" : "You"}
+                        <span className={`text-[10px] font-mono uppercase tracking-wider ${fromClient ? "text-[#B4532A]" : "text-gray-500"}`}>
+                          {fromClient ? "â†© Client reply" : "You"}
                         </span>
                         {u.title && <p className="text-sm font-semibold text-white">{u.title}</p>}
                         {u.body && <p className="text-sm text-gray-400">{u.body}</p>}
@@ -281,11 +281,11 @@ export default function ClientsManager({ onChanged, focusClientId, focusNonce }:
           {clients.map((c) => (
             <Panel key={c.id} className="flex items-start justify-between gap-4">
               <div className="flex gap-3 min-w-0">
-                <div className="p-2.5 rounded-xl bg-[#00FFC2]/10 border border-[#00FFC2]/20 text-[#00FFC2] h-fit"><Users className="w-5 h-5" /></div>
+                <div className="p-2.5 rounded-xl bg-[#B4532A]/10 border border-[#B4532A]/20 text-[#B4532A] h-fit"><Users className="w-5 h-5" /></div>
                 <div className="min-w-0">
                   <h3 className="text-white font-semibold font-space-grotesk truncate">{c.name}</h3>
-                  <p className="text-[11px] text-[#00FFC2] font-mono truncate">{c.email}</p>
-                  <p className="text-xs text-gray-400 mt-1 truncate">{c.project_title || "—"}</p>
+                  <p className="text-[11px] text-[#B4532A] font-mono truncate">{c.email}</p>
+                  <p className="text-xs text-gray-400 mt-1 truncate">{c.project_title || "â€”"}</p>
                   <div className="flex items-center gap-2 mt-2">
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-gray-300 border border-white/10">{c.status}</span>
                     <span className="text-[10px] font-mono text-gray-500">{c.progress}%</span>
@@ -322,3 +322,4 @@ export default function ClientsManager({ onChanged, focusClientId, focusNonce }:
     </div>
   );
 }
+

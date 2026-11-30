@@ -1,13 +1,10 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 
-/** Shared admin design primitives — keeps every module visually consistent
- *  with the MRP-OS aesthetic (accent #00FFC2, dark panels, mono labels). */
-
-export const ACCENT = "#00FFC2";
+export const ACCENT = "#B4532A";
 
 export function SectionHeader({
   title,
@@ -41,9 +38,7 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <div
-      className={`bg-[#080a10]/90 border border-white/10 rounded-2xl p-5 ${className}`}
-    >
+    <div className={`bg-[#141414] border border-white/10 rounded-2xl p-5 ${className}`}>
       {children}
     </div>
   );
@@ -67,7 +62,7 @@ export function PrimaryButton({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#00FFC2] text-black text-sm font-semibold font-space-grotesk hover:shadow-[0_0_20px_rgba(0,255,194,0.35)] transition disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
+      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#B4532A] text-white text-sm font-semibold font-space-grotesk hover:bg-[#C76538] transition disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
     >
       {children}
     </button>
@@ -95,7 +90,7 @@ export function GhostButton({
       onClick={onClick}
       disabled={disabled}
       title={title}
-      className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-sm hover:border-[#00FFC2]/50 hover:text-[#00FFC2] transition disabled:opacity-50 ${className}`}
+      className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-sm hover:border-[#B4532A]/50 hover:text-[#D17A52] transition disabled:opacity-50 ${className}`}
     >
       {children}
     </button>
@@ -120,7 +115,7 @@ export function Field({
 }
 
 const inputClass =
-  "w-full bg-[#111111] border border-white/10 focus:border-[#00FFC2] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none transition placeholder:text-gray-600 font-inter";
+  "w-full bg-[#1A1A1A] border border-white/10 focus:border-[#B4532A] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none transition placeholder:text-gray-500 font-inter";
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${inputClass} ${props.className || ""}`} />;
@@ -168,7 +163,7 @@ export function Modal({
             onClick={(e) => e.stopPropagation()}
             className={`w-full ${
               wide ? "max-w-3xl" : "max-w-lg"
-            } max-h-[88vh] overflow-y-auto custom-scrollbar bg-[#0b0d13] border border-white/10 rounded-2xl p-6 shadow-2xl`}
+            } max-h-[88vh] overflow-y-auto custom-scrollbar bg-[#171717] border border-white/10 rounded-2xl p-6 shadow-2xl`}
           >
             <div className="flex items-center justify-between mb-5 pb-4 border-b border-white/10">
               <h3 className="text-lg font-bold font-space-grotesk text-white">
@@ -207,7 +202,7 @@ export function StatusToast({
     <div
       className={`p-3.5 rounded-xl text-xs font-mono ${
         status.type === "success"
-          ? "bg-[#00FFC2]/10 text-[#00FFC2] border border-[#00FFC2]/30"
+          ? "bg-[#B4532A]/15 text-[#D17A52] border border-[#B4532A]/30"
           : "bg-red-500/10 text-red-400 border border-red-500/30"
       }`}
     >

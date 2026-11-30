@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -9,13 +9,13 @@ import type { AdminNotification } from "@/lib/types";
 import type { AdminTab } from "./Sidebar";
 
 const SEEN_KEY = "mrp_notif_seen"; // epoch seconds of last time the bell was opened
-const PANEL_BG = "#0d1720"; // solid brand-dark panel colour
+const PANEL_BG = "#F7F3E7";
 
 const ICON: Record<string, any> = { lead: Mail, reply: MessageSquare, meeting: CalendarClock };
 const TONE: Record<string, string> = {
-  lead: "text-sky-400 bg-sky-500/10 border-sky-500/30",
-  reply: "text-[#00FFC2] bg-[#00FFC2]/10 border-[#00FFC2]/30",
-  meeting: "text-violet-400 bg-violet-500/10 border-violet-500/30",
+  lead: "text-[#B4532A] bg-[#B4532A]/10 border-[#B4532A]/30",
+  reply: "text-[#B4532A] bg-[#B4532A]/10 border-[#B4532A]/30",
+  meeting: "text-[#B4532A] bg-[#B4532A]/10 border-[#B4532A]/30",
 };
 
 function relTime(ts: number): string {
@@ -135,16 +135,16 @@ export default function NotificationBell({
                 zIndex: 9999,
                 backgroundColor: PANEL_BG,
               }}
-              className="rounded-2xl border border-[#00FFC2]/25 shadow-2xl shadow-black/70 overflow-hidden"
+              className="rounded-2xl border border-[#B4532A]/30 shadow-2xl shadow-black/15 overflow-hidden"
             >
-              <div className="flex items-center justify-between px-4 py-3 border-b border-white/10" style={{ backgroundColor: PANEL_BG }}>
+              <div className="flex items-center justify-between px-4 py-3 border-b border-[#B4532A]/20" style={{ backgroundColor: PANEL_BG }}>
                 <div className="flex items-center gap-2">
-                  <Bell className="w-4 h-4 text-[#00FFC2]" />
-                  <span className="text-sm font-semibold text-white font-space-grotesk">Notifications</span>
-                  {unreadCount > 0 && <span className="text-[10px] font-mono text-[#7C3AED] font-bold">{unreadCount} new</span>}
+                  <Bell className="w-4 h-4 text-[#B4532A]" />
+                  <span className="text-sm font-semibold text-[#171717] font-space-grotesk">Notifications</span>
+                  {unreadCount > 0 && <span className="text-[10px] font-mono text-[#B4532A] font-bold">{unreadCount} new</span>}
                 </div>
                 {items.length > 0 && (
-                  <button onClick={markAllSeen} className="inline-flex items-center gap-1 text-[11px] font-mono text-gray-400 hover:text-[#00FFC2]">
+                  <button onClick={markAllSeen} className="inline-flex items-center gap-1 text-[11px] font-mono text-[#B4532A] hover:text-[#171717]">
                     <CheckCheck className="w-3.5 h-3.5" /> Mark read
                   </button>
                 )}
@@ -153,8 +153,8 @@ export default function NotificationBell({
               <div className="max-h-[70vh] lg:max-h-[420px] overflow-y-auto custom-scrollbar" style={{ backgroundColor: PANEL_BG }}>
                 {items.length === 0 ? (
                   <div className="px-4 py-10 text-center">
-                    <Bell className="w-7 h-7 text-gray-600 mx-auto mb-2" />
-                    <p className="text-sm text-gray-500 font-mono">You&rsquo;re all caught up.</p>
+                    <Bell className="w-7 h-7 text-[#B4532A]/50 mx-auto mb-2" />
+                    <p className="text-sm text-[#B4532A] font-mono">You&rsquo;re all caught up.</p>
                   </div>
                 ) : (
                   <ul>
@@ -165,18 +165,18 @@ export default function NotificationBell({
                         <li key={n.id}>
                           <button
                             onClick={() => openItem(n)}
-                            className={`w-full text-left flex gap-3 px-4 py-3 border-b border-white/5 transition-colors hover:bg-[#00FFC2]/10 ${isNew ? "bg-[#00FFC2]/[0.08]" : ""}`}
+                            className={`w-full text-left flex gap-3 px-4 py-3 border-b border-[#B4532A]/15 transition-colors hover:bg-[#B4532A]/10 ${isNew ? "bg-[#B4532A]/[0.06]" : ""}`}
                           >
                             <span className={`shrink-0 w-9 h-9 rounded-lg border flex items-center justify-center ${TONE[n.type] || "text-gray-400 bg-white/5 border-white/10"}`}>
                               <Icon className="w-4 h-4" />
                             </span>
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center gap-2">
-                                <p className="text-sm font-semibold text-white truncate">{n.title}</p>
-                                {isNew && <span className="shrink-0 w-2 h-2 rounded-full bg-[#7C3AED]" />}
+                                <p className="text-sm font-semibold text-[#171717] truncate">{n.title}</p>
+                                {isNew && <span className="shrink-0 w-2 h-2 rounded-full bg-[#B4532A]" />}
                               </div>
-                              {n.subtitle && <p className="text-xs text-gray-400 truncate mt-0.5">{n.subtitle}</p>}
-                              <p className="text-[10px] font-mono text-gray-600 mt-1">{relTime(n.ts)}</p>
+                              {n.subtitle && <p className="text-xs text-[#B4532A] truncate mt-0.5">{n.subtitle}</p>}
+                              <p className="text-[10px] font-mono text-[#B4532A]/75 mt-1">{relTime(n.ts)}</p>
                             </div>
                           </button>
                         </li>
@@ -199,12 +199,12 @@ export default function NotificationBell({
         onClick={toggle}
         title="Notifications"
         className={`relative inline-flex items-center justify-center w-10 h-10 rounded-xl border transition ${
-          open ? "bg-[#00FFC2]/10 border-[#00FFC2]/50 text-[#00FFC2]" : "bg-white/5 border-white/10 text-gray-300 hover:border-[#00FFC2]/50 hover:text-[#00FFC2]"
+          open ? "bg-[#B4532A]/10 border-[#B4532A]/50 text-[#B4532A]" : "bg-[#F7F3E7] border-[#B4532A]/30 text-[#171717] hover:border-[#B4532A] hover:text-[#B4532A]"
         }`}
       >
         <Bell className="w-5 h-5" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#7C3AED] text-white text-[10px] font-mono font-extrabold flex items-center justify-center shadow-[0_0_10px_rgba(124,58,237,0.7)]">
+          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#B4532A] text-white text-[10px] font-mono font-extrabold flex items-center justify-center shadow-[0_0_10px_rgba(124,58,237,0.7)]">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
@@ -213,3 +213,5 @@ export default function NotificationBell({
     </div>
   );
 }
+
+

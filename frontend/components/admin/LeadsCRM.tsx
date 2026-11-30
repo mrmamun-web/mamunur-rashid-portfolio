@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { Mail, Trash2, Send, Check } from "lucide-react";
@@ -22,7 +22,7 @@ type Status = { type: "success" | "error"; message: string } | null;
 const STAGES: { key: LeadStatus; label: string; color: string }[] = [
   { key: "new", label: "New", color: "#38bdf8" },
   { key: "contacted", label: "Contacted", color: "#a78bfa" },
-  { key: "meeting", label: "Meeting", color: "#00FFC2" },
+  { key: "meeting", label: "Meeting", color: "#B4532A" },
   { key: "closed", label: "Closed", color: "#64748b" },
 ];
 
@@ -64,7 +64,7 @@ export default function LeadsCRM({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Live refresh on each poll tick — new messages appear without losing selection.
+  // Live refresh on each poll tick Ã¢â‚¬â€ new messages appear without losing selection.
   useEffect(() => {
     if (refreshSignal > 0) load(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -114,7 +114,7 @@ export default function LeadsCRM({
     setStatus(null);
     try {
       await api.contact.reply({ to_email: selected.email, subject, reply_message: body });
-      setStatus({ type: "success", message: `Sent ✓ — reply delivered to ${selected.email}` });
+      setStatus({ type: "success", message: `Sent Ã¢Å“â€œ Ã¢â‚¬â€ reply delivered to ${selected.email}` });
       setBody("");
       // Sending a reply implies contact was made.
       if (selected.status === "new") changeStatus(selected, "contacted");
@@ -137,7 +137,7 @@ export default function LeadsCRM({
     <div>
       <SectionHeader
         title="Messages & Leads"
-        subtitle="Inbox and sales pipeline in one place — read, reply, and convert."
+        subtitle="Inbox and sales pipeline in one place Ã¢â‚¬â€ read, reply, and convert."
       />
 
       {/* Filter chips */}
@@ -151,7 +151,7 @@ export default function LeadsCRM({
               onClick={() => setFilter(key)}
               className={`px-3.5 py-1.5 text-xs font-medium rounded-full border transition ${
                 isActive
-                  ? "bg-[#00FFC2]/10 border-[#00FFC2] text-[#00FFC2]"
+                  ? "bg-[#B4532A]/10 border-[#B4532A] text-[#B4532A]"
                   : "bg-[#0a0a0a] border-white/10 text-gray-400 hover:border-white/20 hover:text-white"
               }`}
             >
@@ -179,24 +179,24 @@ export default function LeadsCRM({
                     onClick={() => openLead(m)}
                     className={`w-full text-left p-4 rounded-xl border transition ${
                       selectedId === m.id
-                        ? "bg-[#00FFC2]/10 border-[#00FFC2]/50"
-                        : "bg-[#080a10]/90 border-white/10 hover:border-white/20"
+                        ? "bg-[#B6532A] border-[#B6532A] !text-white [&_*]:!text-white"
+                        : "bg-[#B6532A] border-[#B6532A] hover:bg-[#A44924] !text-white [&_*]:!text-white"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-white font-semibold text-sm flex items-center gap-2 truncate">
-                        {!m.is_read && <span className="w-2 h-2 rounded-full bg-[#00FFC2] shrink-0" />}
+                        {!m.is_read && <span className="w-2 h-2 rounded-full bg-[#B4532A] shrink-0" />}
                         {m.name}
                       </span>
-                      <span className="text-[10px] font-mono text-gray-500 shrink-0">
+                      <span className="text-[10px] font-mono !text-white shrink-0">
                         {new Date(m.created_at).toLocaleDateString()}
                       </span>
                     </div>
-                    <p className="text-xs text-gray-400 mt-1 truncate">{m.subject}</p>
-                    <p className="text-xs text-gray-500 mt-1 line-clamp-2">{m.message}</p>
+                    <p className="text-xs text-white mt-1 truncate">{m.subject}</p>
+                    <p className="text-xs text-white mt-1 line-clamp-2">{m.message}</p>
                     <span
-                      className="inline-flex items-center gap-1 mt-2 text-[10px] font-mono px-2 py-0.5 rounded-full"
-                      style={{ background: `${meta.color}1a`, color: meta.color }}
+                      className="inline-flex items-center gap-1 mt-2 text-[10px] font-mono text-white px-2 py-0.5 rounded-full"
+                      style={{ background: `${meta.color}1a`, color: "#FFFFFF" }}
                     >
                       <span className="w-1.5 h-1.5 rounded-full" style={{ background: meta.color }} />
                       {meta.label}
@@ -214,13 +214,13 @@ export default function LeadsCRM({
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2 text-white font-semibold">
-                      <Mail className="w-4 h-4 text-[#00FFC2]" />
+                      <Mail className="w-4 h-4 text-[#B4532A]" />
                       {selected.name}
                     </div>
-                    <a href={`mailto:${selected.email}`} className="text-xs font-mono text-[#00FFC2] hover:underline">
+                    <a href={`mailto:${selected.email}`} className="text-xs font-mono text-[#B4532A] hover:underline">
                       {selected.email}
                     </a>
-                    <p className="text-[10px] font-mono text-gray-500 mt-0.5">
+                    <p className="text-[10px] font-mono text-white text-gray-500 mt-0.5">
                       {new Date(selected.created_at).toLocaleString()}
                     </p>
                   </div>
@@ -229,10 +229,18 @@ export default function LeadsCRM({
                   </GhostButton>
                 </div>
 
-                <div className="rounded-xl bg-white/[0.03] border border-white/10 p-4">
-                  <p className="text-[11px] font-mono text-gray-500 mb-2">SUBJECT: {selected.subject}</p>
-                  <p className="text-sm text-gray-300 whitespace-pre-wrap">{selected.message}</p>
-                </div>
+                <div className="rounded-xl overflow-hidden border border-[#B6532A]">
+  <div className="bg-[#F1EAD5] px-4 py-3">
+    <p className="text-[11px] font-mono font-semibold text-[#29251F]">
+      SUBJECT: {selected.subject}
+    </p>
+  </div>
+  <div className="bg-[#B6532A] p-4 !text-white [&_*]:!text-white">
+    <p className="text-sm text-white whitespace-pre-wrap">
+      {selected.message}
+    </p>
+  </div>
+</div>
 
                 {/* Pipeline stage buttons */}
                 <div>
@@ -245,9 +253,9 @@ export default function LeadsCRM({
                           key={s.key}
                           onClick={() => changeStatus(selected, s.key)}
                           className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition inline-flex items-center gap-1.5 ${
-                            isCurrent ? "text-black" : "text-gray-300 hover:text-white border-white/10"
+                            isCurrent ? "!text-white font-semibold shadow-md" : "text-gray-300 hover:text-white border-white/10"
                           }`}
-                          style={isCurrent ? { background: s.color, borderColor: s.color } : undefined}
+                          style={isCurrent ? { background: "#B6532A", borderColor: "#B6532A", color: "#FFFFFF" } : undefined}
                         >
                           {isCurrent && <Check className="w-3.5 h-3.5" />}
                           {s.label}
@@ -260,14 +268,14 @@ export default function LeadsCRM({
                 {/* Reply */}
                 <div className="pt-2 border-t border-white/10 space-y-3">
                   <div className="flex items-center gap-2 text-xs font-mono text-gray-400">
-                    <Send className="w-3.5 h-3.5 text-[#00FFC2]" />COMPOSE EMAIL REPLY
+                    <Send className="w-3.5 h-3.5 text-[#B4532A]" />COMPOSE EMAIL REPLY
                   </div>
                   <Field label="Subject"><TextInput value={subject} onChange={(e) => setSubject(e.target.value)} /></Field>
-                  <Field label="Message"><TextArea rows={6} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Write your reply…" /></Field>
+                  <Field label="Message"><TextArea rows={6} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Write your replyÃ¢â‚¬Â¦" /></Field>
                   {status && <StatusToast status={status} />}
                   <div className="flex justify-end">
                     <PrimaryButton onClick={sendReply} disabled={sending || !body.trim()}>
-                      {sending ? "Sending…" : <><Send className="w-4 h-4" />Send Email Reply</>}
+                      {sending ? "SendingÃ¢â‚¬Â¦" : <><Send className="w-4 h-4" />Send Email Reply</>}
                     </PrimaryButton>
                   </div>
                 </div>
@@ -281,3 +289,6 @@ export default function LeadsCRM({
     </div>
   );
 }
+
+
+
