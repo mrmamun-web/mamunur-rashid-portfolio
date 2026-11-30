@@ -1,7 +1,5 @@
 ﻿import type { Metadata } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
-import ConditionalNavbar from "@/components/layout/ConditionalNavbar";
-import Footer from "@/components/sections/Footer";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import CommandPalette from "@/components/CommandPalette";
 import Providers from "./providers";
@@ -60,12 +58,11 @@ export default function RootLayout({
         <Providers>
           <AnalyticsTracker />
           <CommandPalette />
-          <ConditionalNavbar />
           {children}
-          <Footer />
         </Providers>
       </body>
     </html>
   );
 }
+
 

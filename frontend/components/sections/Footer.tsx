@@ -36,14 +36,14 @@ export default function Footer() {
   return (
     <footer
       data-theme="light"
-      className="relative w-full overflow-hidden border-t border-[#B5522B]/20 bg-[#F7F3E7] px-6 py-8 text-[#B5522B] sm:px-10 lg:px-16 xl:px-20"
+      className="relative w-full overflow-hidden border-t border-[#B5522B]/20 bg-[#F7F3E7] px-6 py-6 sm:py-8 text-[#B5522B] sm:px-10 lg:px-16 xl:px-20"
     >
-      <div className="relative z-10 mx-auto flex w-full max-w-[90rem] translate-x-0 sm:translate-x-12 lg:translate-x-20 xl:translate-x-32 flex-col items-start gap-4 sm:translate-x-12 lg:translate-x-20 xl:translate-x-32">
+      <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-col items-start gap-4">
 
         <button
           type="button"
           onClick={() => setShowEmail(!showEmail)}
-          className="group inline-flex translate-x-0 sm:translate-x-20 lg:translate-x-28 xl:translate-x-36 items-center gap-2 rounded-full bg-[#B5522B] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+          className="group inline-flex items-center gap-2 rounded-full bg-[#B5522B] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
         >
           <Mail size={16} />
           {showEmail ? "Close Email Signup" : "Email signup"}
@@ -56,7 +56,7 @@ export default function Footer() {
         {showEmail && (
           <form
             onSubmit={handleSubmit}
-            className="flex w-full max-w-md translate-x-0 sm:translate-x-20 lg:translate-x-28 xl:translate-x-36 flex-col gap-2 sm:flex-row"
+            className="flex w-full max-w-md flex-col gap-2 sm:flex-row"
           >
             <input
               type="email"
@@ -76,7 +76,7 @@ export default function Footer() {
           </form>
         )}
 
-        <div className="flex translate-x-0 flex-wrap items-center gap-3 sm:translate-x-20 lg:translate-x-28 xl:translate-x-36">
+        <div className="flex flex-wrap items-center gap-3">
 
   <a
     href="https://github.com/mamun441998"
@@ -111,14 +111,14 @@ export default function Footer() {
 
 </div>
 
-        <p className="translate-x-0 sm:translate-x-20 lg:translate-x-28 xl:translate-x-36 text-left font-mono text-[10px] text-[#8A7768]">
+        <p className="text-left font-mono text-[10px] text-[#8A7768]">
           © {new Date().getFullYear()} Mamunur Rashid. All rights reserved.
         </p>
 
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="absolute right-0 top-0 hidden items-center gap-1.5 text-xs font-semibold text-[#B5522B] transition-colors hover:opacity-70 sm:flex"
+          className="static mt-2 flex w-fit items-center gap-1.5 text-xs font-semibold sm:absolute sm:right-0 sm:top-0 sm:mt-0 text-[#B5522B] transition-colors hover:opacity-70 sm:flex"
         >
           Back to top
           <ArrowUp size={14} />

@@ -1,4 +1,5 @@
-﻿import Sidebar from "@/components/layout/Sidebar";
+import Sidebar from "@/components/layout/Sidebar";
+import Footer from "@/components/sections/Footer";
 import Brief from "@/components/sections/Brief";
 import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
@@ -36,6 +37,8 @@ export default function Home() {
         <section id="contact">
           <Contact />
         </section>
+
+        <Footer />
       </main>
     </div>
   );

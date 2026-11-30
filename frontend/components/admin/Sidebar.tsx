@@ -10,7 +10,6 @@ import {
   Layers,
   FileText,
   Newspaper,
-  Quote,
   Users,
   Mail,
   CalendarClock,
@@ -27,7 +26,6 @@ export type AdminTab =
   | "services"
   | "casestudy"
   | "blog"
-  | "testimonials"
   | "clients"
   | "crm"
   | "meetings"
@@ -39,7 +37,6 @@ export interface NavBadges {
   services?: number;
   casestudy?: number;
   blog?: number;
-  testimonials?: number;
   clients?: number;
   crm?: number;
   meetings?: number;
@@ -52,7 +49,6 @@ const NAV: { id: AdminTab; label: string; icon: any; badgeKey?: keyof NavBadges 
   { id: "services", label: "Services Engine", icon: Layers, badgeKey: "services" },
   { id: "casestudy", label: "Case Study Builder", icon: FileText, badgeKey: "casestudy" },
   { id: "blog", label: "Blog Studio", icon: Newspaper, badgeKey: "blog" },
-  { id: "testimonials", label: "Testimonials", icon: Quote, badgeKey: "testimonials" },
   { id: "clients", label: "Client Portal", icon: Users, badgeKey: "clients" },
   { id: "crm", label: "Messages & Leads", icon: Mail, badgeKey: "crm" },
   { id: "meetings", label: "Meetings Panel", icon: CalendarClock, badgeKey: "meetings" },
@@ -185,5 +181,7 @@ export default function Sidebar({
     </>
   );
 }
+
+
 
 

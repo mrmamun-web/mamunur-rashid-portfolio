@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
+import DOMPurify from "isomorphic-dompurify";
 import { Plus, Pencil, Trash2, Newspaper, Upload, Copy, Check, ExternalLink } from "lucide-react";
 import { api } from "@/lib/api";
 import type { Blog } from "@/lib/types";
@@ -92,6 +93,9 @@ export default function BlogManager({ onChanged }: { onChanged?: () => void }) {
     onChanged?.();
   };
 
+  const sanitizedContent = DOMPurify.sanitize(form.content_html || "", {
+    USE_PROFILES: { html: true },
+  });
   return (
     <div>
       <SectionHeader
@@ -187,9 +191,53 @@ export default function BlogManager({ onChanged }: { onChanged?: () => void }) {
             ) : null}
           </div>
 
-          <Field label="Content (HTML — use <h2>, <p>, <ul>, <pre><code>, <blockquote>, <img>, etc.)">
-            <TextArea rows={12} value={form.content_html || ""} onChange={(e) => set("content_html", e.target.value)} className="font-mono text-xs" placeholder="<h2>Introduction</h2>\n<p>Your story…</p>" />
+          <Field label="Article Content (HTML)">
+            <div className="overflow-hidden rounded-lg border border-white/15 bg-[#111111] focus-within:border-[#B4532A] transition-colors">
+              <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-2">
+                <span className="text-[11px] font-mono text-gray-400">HTML EDITOR</span>
+                <span className="text-[10px] font-mono text-[#B4532A]">HTML</span>
+              </div>
+              <TextArea
+                rows={18}
+                value={form.content_html || ""}
+                onChange={(e) => set("content_html", e.target.value)}
+                className="!rounded-none !border-0 !bg-transparent !shadow-none font-mono text-xs leading-6 text-gray-200 focus:!ring-0"
+                placeholder={"<h2>Introduction</h2>\n<p>Your story...</p>"}
+              />
+            </div>
           </Field>
+
+          <div className="overflow-hidden rounded-lg border border-white/10 bg-[#F7F3E7]">
+            <div className="flex items-center justify-between border-b border-black/10 bg-[#eee9dc] px-4 py-3">
+              <span className="text-xs font-semibold text-gray-700">LIVE ARTICLE PREVIEW</span>
+              <span className="text-[10px] font-mono text-[#B4532A]">REAL-TIME</span>
+            </div>
+
+            <div className="min-h-[120px] p-5 sm:p-8">
+              {form.content_html?.trim() ? (
+                <article
+                  className="prose prose-neutral max-w-none text-black
+                    [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:mb-5
+                    [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-8 [&_h2]:mb-4
+                    [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-6 [&_h3]:mb-3
+                    [&_p]:text-base [&_p]:leading-8 [&_p]:mb-5
+                    [&_a]:text-[#B4532A] [&_a]:underline
+                    [&_ul]:list-disc [&_ul]:pl-6
+                    [&_ol]:list-decimal [&_ol]:pl-6
+                    [&_li]:mb-2
+                    [&_blockquote]:border-l-4 [&_blockquote]:border-[#B4532A] [&_blockquote]:pl-4 [&_blockquote]:italic
+                    [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-[#1a1a1a] [&_pre]:p-4 [&_pre]:text-white
+                    [&_code]:font-mono
+                    [&_img]:rounded-xl [&_img]:max-w-full [&_img]:my-6"
+                  dangerouslySetInnerHTML={{ __html: sanitizedContent }}
+                />
+              ) : (
+                <p className="text-sm text-gray-500 text-center py-8">
+                  Your article preview will appear here as you write HTML.
+                </p>
+              )}
+            </div>
+          </div>
 
           <label className="flex items-center gap-2 text-sm text-gray-300">
             <input type="checkbox" checked={!!form.published} onChange={(e) => set("published", e.target.checked)} className="accent-[#00FFC2]" />

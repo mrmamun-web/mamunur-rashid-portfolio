@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useRef, useState, type ComponentType, type KeyboardEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -27,7 +27,7 @@ const INK = 'var(--color-text-primary)';
 const SOFT = 'var(--color-text-secondary)';
 const PANEL = 'var(--color-surface)';
 const ACC = '#B4532A';
-const ON_ACC = '#081419';
+const ON_ACC = '#FFFFFF';
 const WARM = '#f2a33a';
 
 function Box({
@@ -431,7 +431,7 @@ export default function Services() {
 
           <a
             href="#contact"
-            className="z-10 shrink-0 px-6 py-3 rounded-xl bg-[#B4532A] text-[var(--btn-primary-text)] font-semibold font-space-grotesk text-sm"
+            className="z-10 shrink-0 px-6 py-3 rounded-xl bg-[#B4532A] text-white font-semibold font-space-grotesk text-sm"
           >
             Start a Conversation
           </a>
@@ -441,4 +441,5 @@ export default function Services() {
     </section>
   );
 }
+
 

@@ -1,13 +1,12 @@
-'use client';
+﻿'use client';
 
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { fetcher } from '@/lib/api';
 import { Experience as ExperienceType } from '@/types';
 import ExperienceCard from '@/components/ui/ExperienceCard';
-import { Terminal, Cpu, ExternalLink } from 'lucide-react';
+import { Terminal, ExternalLink } from 'lucide-react';
 
-// Custom Safe SVG GitHub Icon to prevent lucide-react export issues
 function GithubIcon({ className }: { className?: string }) {
   return (
     <svg
@@ -25,21 +24,20 @@ function GithubIcon({ className }: { className?: string }) {
   );
 }
 
-// Extended type interface locally to ensure type safety for repository links
 interface ExtendedExperience extends ExperienceType {
   repo_url?: string;
 }
 
 function ExperienceSkeleton() {
   return (
-    <div className="w-full space-y-8">
+    <div className="space-y-10">
       {[...Array(2)].map((_, i) => (
-        <div key={i} className="pl-8 md:pl-10 relative animate-pulse">
-          <div className="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-white/10" />
-          <div className="h-44 bg-[var(--panel-2)] border border-white/5 rounded-2xl p-6 flex flex-col justify-between">
-            <div className="h-6 w-1/3 bg-white/10 rounded" />
-            <div className="h-4 w-full bg-white/5 rounded" />
-            <div className="h-4 w-2/3 bg-white/5 rounded" />
+        <div key={i} className="relative pl-10 md:pl-16 animate-pulse">
+          <div className="absolute left-0 top-5 w-5 h-5 rounded-full bg-[#B4532A]/15 border-4 border-[#F7F3E7]" />
+          <div className="h-48 rounded-2xl bg-white/60 border border-[#DED5C5] p-6 space-y-5">
+            <div className="h-5 w-1/3 rounded bg-[#DED5C5]" />
+            <div className="h-3 w-full rounded bg-[#E9E2D5]" />
+            <div className="h-3 w-2/3 rounded bg-[#E9E2D5]" />
           </div>
         </div>
       ))}
@@ -47,7 +45,6 @@ function ExperienceSkeleton() {
   );
 }
 
-// Software Engineering Motion Visualizer Wrapper
 function TechnicalMotionCard({
   children,
   index,
@@ -59,40 +56,31 @@ function TechnicalMotionCard({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 50, scale: 0.96 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: "-50px" }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
       transition={{
-        duration: 0.7,
-        delay: index * 0.2,
-        ease: [0.215, 0.61, 0.355, 1.0],
+        duration: 0.55,
+        delay: index * 0.12,
+        ease: [0.22, 1, 0.36, 1],
       }}
-      className="relative group mb-10"
+      className="relative group"
     >
-      {/* Circuit Glow Effect */}
-      <div className="absolute -inset-0.5 bg-gradient-to-r from-[#081419]/0 via-[#081419]/20 to-[#081419]/0 rounded-2xl blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-
-      {/* Top Corner Icons (Cpu + GitHub Link) */}
-      <div className="absolute top-4 right-4 z-20 flex items-center gap-3">
+      <div className="relative bg-white/65 border border-[#DED5C5] rounded-2xl p-1 sm:p-2 shadow-[0_8px_30px_rgba(70,45,25,0.035)] hover:shadow-[0_12px_35px_rgba(70,45,25,0.08)] hover:border-[#B4532A]/40 transition-all duration-300">
         {repoUrl && (
           <a
             href={repoUrl}
             target="_blank"
             rel="noopener noreferrer"
             title="View Repository on GitHub"
-            className="flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full bg-white/5 border border-[var(--bd)] text-[var(--txt-2)] hover:text-[var(--color-accent)] hover:border-[#00ffc2]/40 hover:bg-[#00ffc2]/10 transition-all duration-300 group/link"
+            className="absolute top-4 right-4 z-20 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F7F3E7] border border-[#DED5C5] text-[#725D4B] text-[11px] font-medium hover:text-[#B4532A] hover:border-[#B4532A]/40 transition-colors"
           >
-            <GithubIcon className="w-3.5 h-3.5 transition-transform group-hover/link:scale-110" />
-            <span className="hidden sm:inline">Repo</span>
-            <ExternalLink className="w-3 h-3 opacity-70 group-hover/link:opacity-100" />
+            <GithubIcon className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Repository</span>
+            <ExternalLink className="w-3 h-3" />
           </a>
         )}
-        <div className="p-1 opacity-30 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-          <Cpu className="w-4 h-4 text-[var(--color-accent)] animate-pulse" />
-        </div>
-      </div>
 
-      <div className="relative z-10 bg-[var(--panel-3)] border border-[var(--bd)] group-hover:border-[#081419]/30 rounded-2xl p-1 transition-all duration-500 shadow-xl">
         {children}
       </div>
     </motion.div>
@@ -105,75 +93,113 @@ export default function ExperienceSection() {
     queryFn: () => fetcher<ExtendedExperience[]>('/api/experiences/'),
   });
 
-  // 100% admin-controlled: show exactly what the API returns (no mock fallback),
-  // so the frontend and the admin Experience Log always match.
   const experiences = apiExperiences;
 
   return (
     <section
-      id="experience" data-theme="light"
-      className="min-h-screen w-full py-24 px-6 sm:px-10 lg:px-16 flex flex-col justify-center items-center bg-[var(--sec-bg)] text-[var(--txt)] snap-start relative overflow-hidden select-none"
+      id="experience"
+      data-theme="light"
+      className="relative w-full overflow-hidden bg-[#F7F3E7] text-[#30271F] pt-5 pb-10 sm:pt-6 sm:pb-12 px-5 sm:px-10 lg:px-16 flex flex-col justify-center snap-start"
     >
-      {/* Glow Effects */}
-      <div className="absolute bottom-1/4 left-10 w-[400px] h-[400px] bg-[#00ffc2]/5 blur-[150px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/4 right-10 w-[350px] h-[350px] bg-cyan-500/5 blur-[140px] rounded-full pointer-events-none" />
+      {/* Subtle background decoration */}
+      <div className="absolute top-20 right-0 w-72 h-72 rounded-full bg-[#B4532A]/[0.035] blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-10 left-0 w-72 h-72 rounded-full bg-[#B4532A]/[0.025] blur-[100px] pointer-events-none" />
 
-      <div className="max-w-4xl w-full z-10">
+      <div className="relative z-10 max-w-4xl w-full mx-auto">
+
         {/* Section Header */}
-        <div className="flex flex-col items-center mb-16 text-center">
+        <div className="mb-14 sm:mb-16">
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#00ffc2]/10 border border-[#00ffc2]/20 text-[var(--color-accent)] text-xs font-mono mb-4"
+            className="flex items-center justify-center gap-2 mb-4"
           >
-            <Terminal className="w-3.5 h-3.5" />
-            <span>CAREER_TIMELINE.LOG</span>
+            <span className="w-7 h-px bg-[#B4532A]" />
+            <span className="text-[10px] sm:text-xs tracking-[0.22em] font-semibold text-[#B4532A] uppercase">
+              Career Journey
+            </span>
+            <span className="w-7 h-px bg-[#B4532A]" />
           </motion.div>
 
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight font-space-grotesk"
+            className="text-center text-2xl sm:text-3xl md:text-[34px] font-semibold tracking-tight font-space-grotesk text-[#30271F]"
           >
-            Work <span className="text-[var(--color-accent)] text-glow">Experience</span>
+            Work <span className="text-[#B4532A]">Experience</span>
           </motion.h2>
+
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-[var(--txt-2)] mt-3 max-w-xl text-sm md:text-base font-inter"
+            className="text-center text-[#796B5C] mt-3 max-w-lg mx-auto text-xs sm:text-sm leading-7 font-inter"
           >
-            My professional software engineering roadmap, production platforms, and scalable architecture implementations.
+            A journey through the projects, experiences, and milestones that have shaped my professional growth.
           </motion.p>
         </div>
 
-        {/* Loading State */}
+        {/* Timeline */}
         {isLoading && <ExperienceSkeleton />}
 
-        {/* Dynamic Motion Experience Cards */}
-        {!isLoading && (
-          <div className="w-full mt-4 relative">
-            <div className="absolute left-[11px] md:left-[19px] top-6 bottom-6 w-[2px] bg-gradient-to-b from-[#00ffc2] via-cyan-500/30 to-transparent z-0 hidden md:block" />
+        {!isLoading && experiences.length > 0 && (
+          <div className="relative w-full mt-4">
 
-            {experiences.map((exp, index) => (
-              <TechnicalMotionCard 
-                key={exp.id || index} 
-                index={index}
-                repoUrl={exp.repo_url}
-              >
-                <ExperienceCard
-                  experience={exp}
-                  isLast={index === experiences.length - 1}
-                />
-              </TechnicalMotionCard>
-            ))}
+            {/* Connected Timeline */}
+            <div className="absolute left-[9px] sm:left-[11px] top-5 bottom-8 w-px bg-[#B4532A]/25" />
+
+            <div className="space-y-9 sm:space-y-12">
+              {experiences.map((exp, index) => (
+                <div
+                  key={exp.id || index}
+                  className="relative pl-9 sm:pl-12"
+                >
+                  {/* Milestone Node */}
+                  <motion.div
+                    initial={{ scale: 0, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.35, delay: index * 0.12 }}
+                    className="absolute left-0 top-5 z-10 w-[19px] h-[19px] rounded-full bg-[#F7F3E7] border-[2px] border-[#B4532A] flex items-center justify-center"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B4532A]" />
+                  </motion.div>
+
+                  {/* Milestone Connector */}
+                  <div className="absolute left-[19px] sm:left-[21px] top-[13px] w-5 sm:w-7 h-px bg-[#B4532A]/35" />
+
+                  <TechnicalMotionCard
+                    index={index}
+                    repoUrl={exp.repo_url}
+                  >
+                    <ExperienceCard
+                      experience={exp}
+                      isLast={index === experiences.length - 1}
+                    />
+                  </TechnicalMotionCard>
+                </div>
+              ))}
+            </div>
           </div>
         )}
+
+        {/* Empty State */}
+        {!isLoading && experiences.length === 0 && (
+          <div className="text-center py-16 border border-dashed border-[#DED5C5] rounded-2xl">
+            <Terminal className="w-7 h-7 text-[#B4532A]/60 mx-auto mb-3" />
+            <p className="text-sm text-[#796B5C]">
+              Professional experiences will appear here.
+            </p>
+          </div>
+        )}
+
       </div>
     </section>
   );
 }
+
+

@@ -12,7 +12,6 @@ import ExperienceLog from "@/components/admin/ExperienceLog";
 import ServicesEngine from "@/components/admin/ServicesEngine";
 import CaseStudyBuilder from "@/components/admin/CaseStudyBuilder";
 import BlogManager from "@/components/admin/BlogManager";
-import TestimonialsManager from "@/components/admin/TestimonialsManager";
 import ClientsManager from "@/components/admin/ClientsManager";
 import LeadsCRM from "@/components/admin/LeadsCRM";
 import MeetingsPanel from "@/components/admin/MeetingsPanel";
@@ -25,7 +24,7 @@ const POLL_MS = 15000; // re-fetch live data every 15s while the tab is visible
 const TAB_KEY = "mrp_admin_tab";
 const VALID_TABS: AdminTab[] = [
   "dashboard", "cms", "experience",
-  "services", "casestudy", "blog", "testimonials", "clients", "crm", "meetings", "analytics", "settings",
+  "services", "casestudy", "blog", "clients", "crm", "meetings", "analytics", "settings",
 ];
 
 export default function AdminDashboard() {
@@ -71,12 +70,11 @@ export default function AdminDashboard() {
     inFlight.current = true;
     setRefreshing(true);
     try {
-      const [experience, services, casestudy, blog, testimonials, clients, unread, meetings] = await Promise.all([
+      const [experience, services, casestudy, blog, clients, unread, meetings] = await Promise.all([
         api.experiences.list().then((r) => r.length).catch(() => 0),
         api.services.list().then((r) => r.length).catch(() => 0),
         api.caseStudies.list().then((r) => r.length).catch(() => 0),
         api.blogs.listAll().then((r) => r.length).catch(() => 0),
-        api.testimonials.list().then((r) => r.length).catch(() => 0),
         api.clients.list().then((r) => r.length).catch(() => 0),
         api.contact.stats().then((s) => s.unread).catch(() => 0),
         api.meetings.list().then((r) =>
@@ -84,7 +82,7 @@ export default function AdminDashboard() {
         ).catch(() => 0),
       ]);
       // The "Messages & Leads" badge shows the UNREAD count, not the total.
-      setBadges({ experience, services, casestudy, blog, testimonials, clients, crm: unread, meetings });
+      setBadges({ experience, services, casestudy, blog, clients, crm: unread, meetings });
       setLastUpdated(new Date());
     } finally {
       setRefreshing(false);
@@ -172,7 +170,6 @@ export default function AdminDashboard() {
             {tab === "services" && <ServicesEngine onChanged={loadBadges} />}
             {tab === "casestudy" && <CaseStudyBuilder onChanged={loadBadges} />}
             {tab === "blog" && <BlogManager onChanged={loadBadges} />}
-            {tab === "testimonials" && <TestimonialsManager onChanged={loadBadges} />}
             {tab === "clients" && <ClientsManager onChanged={loadBadges} focusClientId={focusClientId} focusNonce={focusNonce} />}
             {tab === "crm" && <LeadsCRM onChanged={loadBadges} refreshSignal={tick} />}
             {tab === "meetings" && <MeetingsPanel onChanged={loadBadges} refreshSignal={tick} />}
@@ -185,5 +182,7 @@ export default function AdminDashboard() {
     </ConfirmProvider>
   );
 }
+
+
 
 

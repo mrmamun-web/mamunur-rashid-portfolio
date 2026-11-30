@@ -111,13 +111,13 @@ export default function Contact() {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-[#171717]/10 bg-[#F1E8D5] px-4 py-3 text-sm text-[#171717] outline-none transition-all duration-300 placeholder:text-[#171717]/40 focus:border-[#B4532A] focus:bg-[#F1E8D5] focus:ring-2 focus:ring-[#B4532A]/10";
+    "w-full rounded-xl border border-[#171717]/10 bg-[#F1E8D5] px-3 py-2.5 text-xs text-[#171717] outline-none transition-all duration-300 placeholder:text-[#171717]/40 focus:border-[#B4532A] focus:bg-[#F1E8D5] focus:ring-2 focus:ring-[#B4532A]/10";
 
   return (
     <section
       id="contact"
       data-theme="dark"
-      className="relative w-full overflow-hidden bg-[#F6F2E7] px-6 pt-8 pb-10 text-[#171717] sm:px-10 sm:pt-10 sm:pb-10 lg:px-16 lg:pt-12 lg:pb-11"
+      className="relative w-full overflow-hidden bg-[#F6F2E7] px-6 pt-12 pb-10 text-[#171717] sm:px-10 sm:pt-14 sm:pb-10 lg:px-16 lg:pt-16 lg:pb-11"
     >
       {/* Background Decoration */}
       <div
@@ -140,10 +140,10 @@ export default function Contact() {
         }}
       />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1250px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1100px] translate-y-3 grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-9">
 
         {/* LEFT SIDE */}
-        <div className="space-y-6 lg:col-span-6">
+        <div className="space-y-4 lg:col-span-6">
 
           {/* Section Label */}
           <motion.div
@@ -164,7 +164,7 @@ export default function Contact() {
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="font-space-grotesk text-4xl font-bold leading-[1.08] tracking-tight text-[#171717] sm:text-5xl lg:text-[56px]">
+            <h2 className="font-space-grotesk text-2xl font-bold leading-[1.08] tracking-tight text-[#171717] sm:text-3xl lg:text-[36px]">
               Let's Build
               <span className="mt-1 block text-[#B4532A]">
                 Scalable Systems
@@ -172,7 +172,7 @@ export default function Contact() {
               Together.
             </h2>
 
-            <p className="mt-5 max-w-lg text-sm leading-7 text-[#171717]/65 sm:text-base">
+            <p className="mt-3 max-w-lg text-xs leading-6 text-[#171717]/65 sm:text-base">
               Have an idea, a project, or need expert guidance?
               I'm here to help. Let's turn your vision into
               reliable, meaningful software.
@@ -187,7 +187,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex w-fit items-center gap-3 rounded-full border border-[#B4532A]/25 bg-[#F1E8D5] px-4 py-3"
+            className="flex w-fit items-center gap-3 rounded-full border border-[#B4532A]/25 bg-[#F1E8D5] px-3 py-2"
           >
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B4532A] opacity-50" />
@@ -211,7 +211,7 @@ export default function Contact() {
               href={meetingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-[#B4532A] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#963F20] hover:shadow-[0_8px_25px_rgba(180,83,42,0.25)]"
+              className="group inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#B4532A] px-4 py-2 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#963F20] hover:shadow-[0_8px_25px_rgba(180,83,42,0.25)]"
             >
               <CalendarClock className="h-4 w-4" />
               Schedule a Meeting
@@ -229,14 +229,14 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+            className="grid grid-cols-1 gap-2 sm:grid-cols-2"
           >
 
             {/* Email */}
-            <div className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[#171717]/10 bg-[#F1E8D5] p-3 transition-all duration-300 hover:border-[#B4532A]/50 hover:bg-[#B4532A]/[0.06]">
+            <div className="group flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[#171717]/10 bg-[#F1E8D5] p-2.5 transition-all duration-300 hover:border-[#B4532A]/50 hover:bg-[#B4532A]/[0.06]">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#B4532A]/15 text-[#D98A62]">
-                  <Mail className="h-5 w-5" />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#B4532A]/15 text-[#D98A62]">
+                  <Mail className="h-4 w-4" />
                 </div>
 
                 <div className="min-w-0">
@@ -271,10 +271,10 @@ export default function Contact() {
               href={`https://wa.me/${whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex min-w-0 items-center gap-3 rounded-xl border border-[#171717]/10 bg-[#F1E8D5] p-3 transition-all duration-300 hover:border-[#B4532A]/50 hover:bg-[#B4532A]/[0.06]"
+              className="group flex min-w-0 items-center gap-3 rounded-lg border border-[#171717]/10 bg-[#F1E8D5] p-2.5 transition-all duration-300 hover:border-[#B4532A]/50 hover:bg-[#B4532A]/[0.06]"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#B4532A]/15 text-[#D98A62]">
-                <MessageSquare className="h-5 w-5" />
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#B4532A]/15 text-[#D98A62]">
+                <MessageSquare className="h-4 w-4" />
               </div>
 
               <div className="min-w-0">
@@ -288,9 +288,9 @@ export default function Contact() {
             </a>
 
             {/* Location */}
-            <div className="flex items-center gap-3 rounded-xl border border-[#171717]/10 bg-[#F1E8D5] p-3 transition-all duration-300 hover:border-[#B4532A]/50 hover:bg-[#B4532A]/[0.06]">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#B4532A]/15 text-[#D98A62]">
-                <MapPin className="h-5 w-5" />
+            <div className="flex items-center gap-3 rounded-lg border border-[#171717]/10 bg-[#F1E8D5] p-2.5 transition-all duration-300 hover:border-[#B4532A]/50 hover:bg-[#B4532A]/[0.06]">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#B4532A]/15 text-[#D98A62]">
+                <MapPin className="h-4 w-4" />
               </div>
 
               <div>
@@ -304,9 +304,9 @@ export default function Contact() {
             </div>
 
             {/* Remote Availability */}
-            <div className="flex items-center gap-3 rounded-xl border border-[#171717]/10 bg-[#F1E8D5] p-3 transition-all duration-300 hover:border-[#B4532A]/50 hover:bg-[#B4532A]/[0.06]">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#B4532A]/15 text-[#D98A62]">
-                <Globe className="h-5 w-5" />
+            <div className="flex items-center gap-3 rounded-lg border border-[#171717]/10 bg-[#F1E8D5] p-2.5 transition-all duration-300 hover:border-[#B4532A]/50 hover:bg-[#B4532A]/[0.06]">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#B4532A]/15 text-[#D98A62]">
+                <Globe className="h-4 w-4" />
               </div>
 
               <div>
@@ -327,20 +327,20 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.65 }}
-          className="relative overflow-hidden rounded-2xl border border-[#B4532A]/25 bg-[#F2EBD5] p-5 shadow-2xl shadow-black/30 sm:p-7 lg:col-span-6"
+          className="relative overflow-hidden rounded-2xl border border-[#B4532A]/25 bg-[#F2EBD5] p-3.5 shadow-lg shadow-black/15 sm:p-4 lg:col-span-6"
         >
           {/* Top Accent */}
           <div className="absolute left-0 top-0 h-[3px] w-full bg-gradient-to-r from-transparent via-[#B4532A] to-transparent" />
 
           {/* Form Header */}
-          <div className="mb-6 flex items-center justify-between border-b border-[#171717]/10 pb-4">
+          <div className="mb-3 flex items-center justify-between border-b border-[#171717]/10 pb-2">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#B4532A]/15 text-[#D98A62]">
-                <Sparkles className="h-5 w-5" />
+                <Sparkles className="h-4 w-4" />
               </div>
 
               <div>
-                <h3 className="font-space-grotesk text-lg font-bold text-[#171717]">
+                <h3 className="font-space-grotesk text-sm font-bold text-[#171717]">
                   Send a Message
                 </h3>
                 <p className="font-mono text-[10px] text-[#171717]/40">
@@ -356,7 +356,7 @@ export default function Contact() {
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3">
 
             {/* Name */}
             <div>
@@ -440,7 +440,7 @@ export default function Contact() {
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="Tell me about your project, requirements, or ideas..."
-                className={`${inputClass} min-h-[115px] resize-y`}
+                className={`${inputClass} min-h-[75px] resize-y`}
               />
             </div>
 
@@ -465,7 +465,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={loading}
-              className="group relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#B4532A] px-5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#963F20] hover:shadow-[0_8px_25px_rgba(180,83,42,0.25)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="group relative flex h-10 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#B4532A] px-5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#963F20] hover:shadow-[0_8px_25px_rgba(180,83,42,0.25)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? (
                 <>

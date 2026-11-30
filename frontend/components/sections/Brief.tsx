@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { motion } from "framer-motion";
@@ -48,7 +48,7 @@ export default function Brief() {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
-        className="mx-auto w-full max-w-[90rem] translate-x-0 sm:translate-x-12 lg:translate-x-20 xl:translate-x-32"
+        className="mx-auto w-full max-w-[90rem] translate-x-0"
       >
         {/* Introduction */}
         <header className="mb-9">

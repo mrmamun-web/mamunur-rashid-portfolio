@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { getBlogs, SITE_URL } from "@/lib/serverBlogs";
 import BlogExplorer from "@/components/blog/BlogExplorer";
 
@@ -32,5 +32,5 @@ export const metadata: Metadata = {
 
 export default async function BlogIndexPage() {
   const posts = await getBlogs();
-  return <BlogExplorer posts={posts} activeSlug={posts[0]?.slug} />;
+  return <BlogExplorer posts={posts} view="listing" />;
 }

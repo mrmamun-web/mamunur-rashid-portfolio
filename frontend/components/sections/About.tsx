@@ -93,7 +93,7 @@ return (
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
               <a
                 href="#contact"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#B4532A] px-7 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#8F3F20] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B4532A]"
+                className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#B4532A] px-5 py-2 text-xs sm:text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#8F3F20] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B4532A]"
               >
                 Let's Work Together <span className="ml-1 text-lg">?</span>
               </a>
@@ -223,6 +223,7 @@ return (
     </section>
   );
 }
+
 
 
 

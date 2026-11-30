@@ -27,7 +27,6 @@ export const NAV_LINKS = [
   { label: "ROI", href: "value" },
   { label: "Projects", href: "projects" },
   { label: "Experience", href: "experience" },
-  { label: "Reviews", href: "testimonials" },
   { label: "Contact", href: "contact" },
 ];
 
@@ -137,4 +136,6 @@ export const RESUME_DATA = {
     }
   ]
 };
+
+
 

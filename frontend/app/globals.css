@@ -1,6 +1,6 @@
 ﻿@import "tailwindcss";
 
-/* ðŸŒ™ Default / Dark Theme */
+/* 🌙 Default / Dark Theme */
 :root,
 .dark,
 [data-theme="dark"] {
@@ -19,7 +19,7 @@
   --color-border: #1c1c22;
   --color-border-hover: #2a2a33;
 
-  /* Section tokens â€” DARK values are the exact current hex (dark stays identical) */
+  /* Section tokens — DARK values are the exact current hex (dark stays identical) */
   --sec-bg: #030303;
   --sec-bg-2: #050505;
   --panel: #090909;
@@ -60,7 +60,7 @@
   --text-primary: #10201F;        /* dark navy, not pure black */
   --text-secondary: #4C5C5F;
   --accent: #0E9E85;              /* deepened mint for contrast on white */
-  --btn-primary-bg: #10201F;      /* navy fill on light â€” ties the theme together */
+  --btn-primary-bg: #10201F;      /* navy fill on light — ties the theme together */
   --btn-primary-text: #5EEAD4;
   --tag-bg: #DFF5F0;
   --tag-text: #0E7D6A;
@@ -100,7 +100,7 @@ main > section + section {
   border-top: 1px solid var(--border, #1E3339);
 }
 
-/* ðŸŽ¨ Tailwind v4 Theme Variables Mapping */
+/* 🎨 Tailwind v4 Theme Variables Mapping */
 @theme {
   --color-bg: var(--color-background);
   --color-surface: var(--color-surface);
@@ -118,7 +118,7 @@ main > section + section {
   --color-border-hover: var(--color-border-hover);
 }
 
-/* ðŸŒ Base Styles */
+/* 🌐 Base Styles */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -135,7 +135,7 @@ main > section + section {
   }
 }
 
-/* ðŸŽ›ï¸ Custom Scrollbar */
+/* 🎛️ Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -153,7 +153,7 @@ main > section + section {
   background: var(--color-accent);
 }
 
-/* âœ¨ Glow & Selection Effects */
+/* ✨ Glow & Selection Effects */
 .text-glow {
   text-shadow: 0 0 20px var(--color-accent-glow);
 }
@@ -163,7 +163,7 @@ main > section + section {
   color: #000000;
 }
 
-/* ðŸŽšï¸ Value Calculator range sliders */
+/* 🎚️ Value Calculator range sliders */
 .mrp-range {
   -webkit-appearance: none;
   appearance: none;
@@ -192,7 +192,7 @@ main > section + section {
   cursor: pointer;
 }
 
-/* ðŸ’¬ Testimonials â€” dual-row infinite marquee
+/* 💬 Testimonials — dual-row infinite marquee
    Smooth, GPU-accelerated, pointer-controlled pause/resume. */
 
 @keyframes mrp-marquee-left {
@@ -260,7 +260,7 @@ main > section + section {
   }
 }
 
-/* ðŸ“ Admin-authored blog HTML â€” readable typography on the dark blog theme */
+/* 📝 Admin-authored blog HTML — readable typography on the dark blog theme */
 .blog-content {
   color: var(--color-text-secondary, #9FB4B2);
   font-family: var(--font-body), system-ui, sans-serif;
@@ -1626,3 +1626,88 @@ html[data-portfolio-theme="dark"] .portfolio-shell {
     border-radius: 10px;
   }
 }
+
+
+
+
+/* ===== GLOBAL COLOR SYSTEM ===== */
+html,
+body {
+    background-color: #F7F3E7 !important;
+    color: #171717;
+}
+
+body {
+    min-height: 100vh;
+}
+/* ===== END GLOBAL COLOR SYSTEM ===== */
+
+
+/* ===== GLOBAL SECONDARY SCROLLBAR ===== */
+html {
+    scrollbar-color: #B4532A transparent !important;
+    scrollbar-width: thin;
+}
+
+* {
+    scrollbar-color: #B4532A transparent !important;
+}
+
+::-webkit-scrollbar {
+    width: 6px !important;
+    height: 5px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #B4532A !important;
+    border-radius: 999px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #B4532A !important;
+}
+
+.blog-category-scrollbar {
+    scrollbar-color: #B4532A transparent !important;
+    scrollbar-width: thin !important;
+}
+
+.blog-category-scrollbar::-webkit-scrollbar {
+    height: 5px !important;
+}
+
+.blog-category-scrollbar::-webkit-scrollbar-thumb {
+    background: #B4532A !important;
+    border-radius: 999px !important;
+}
+/* ===== END GLOBAL SECONDARY SCROLLBAR ===== */
+
+
+/* ===== SCROLLBAR EDGE ALIGNMENT ===== */
+html {
+    overflow-y: scroll;
+    scrollbar-gutter: auto !important;
+}
+
+body {
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+}
+
+::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+::-webkit-scrollbar-track {
+    margin: 0 !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #B4532A !important;
+    border-radius: 0 !important;
+}
+/* ===== END SCROLLBAR EDGE ALIGNMENT ===== */

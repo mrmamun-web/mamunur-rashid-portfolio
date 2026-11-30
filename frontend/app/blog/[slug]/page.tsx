@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getBlogs, getBlog, SITE_URL } from "@/lib/serverBlogs";
 import BlogExplorer from "@/components/blog/BlogExplorer";
@@ -60,8 +60,8 @@ export default async function BlogPostPage({ params }: Params) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <BlogExplorer posts={allPosts} activeSlug={post.slug} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\u003c") }} />
+      <BlogExplorer posts={allPosts} activeSlug={post.slug} view="article" />
     </>
   );
 }
