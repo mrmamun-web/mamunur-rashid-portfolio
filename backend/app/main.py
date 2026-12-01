@@ -62,6 +62,7 @@ def ensure_schema() -> None:
     from sqlalchemy import text
     migrations = [
         "ALTER TABLE clientupdate ADD COLUMN IF NOT EXISTS author VARCHAR NOT NULL DEFAULT 'owner'",
+        "CREATE UNIQUE INDEX IF NOT EXISTS uq_visit_ip_hash_lifetime ON visit (ip_hash)",
     ]
     with engine.begin() as conn:
         for stmt in migrations:

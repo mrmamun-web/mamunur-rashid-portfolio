@@ -1,23 +1,46 @@
 import { api } from "@/lib/api";
 
 /**
- * Fire-and-forget visit tracking. De-duped per path per browser session so a
- * single page view is not counted multiple times on re-render/navigation back.
+ * Track one visitor per browser profile.
+ * Backend remains the authoritative lifetime IP-based deduplication layer.
  */
+
+const TRACKED_KEY = "mrp_visitor_tracked_v1";
+
+let trackingStarted = false;
+
 export function trackVisit(path?: string): void {
   if (typeof window === "undefined") return;
+  if (trackingStarted) return;
 
   const p = path || window.location.pathname || "/";
-  const key = `mrp_tracked:${p}`;
+
   try {
-    if (window.sessionStorage.getItem(key)) return;
-    window.sessionStorage.setItem(key, "1");
+    if (window.localStorage.getItem(TRACKED_KEY) === "1") {
+      trackingStarted = true;
+      return;
+    }
   } catch {
-    /* sessionStorage unavailable (private mode) — still attempt the track */
+    // Continue with backend tracking if localStorage is unavailable.
   }
 
-  const referrer = typeof document !== "undefined" ? document.referrer || undefined : undefined;
+  trackingStarted = true;
+
+  try {
+    window.localStorage.setItem(TRACKED_KEY, "1");
+  } catch {
+    // Backend IP-based deduplication remains active.
+  }
+
+  const referrer = document.referrer || undefined;
+
   api.analytics.track(p, referrer).catch(() => {
-    /* analytics must never surface errors to the user */
+    trackingStarted = false;
+
+    try {
+      window.localStorage.removeItem(TRACKED_KEY);
+    } catch {
+      // Ignore storage errors.
+    }
   });
 }

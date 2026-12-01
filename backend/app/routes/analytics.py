@@ -4,6 +4,7 @@ from typing import Optional
 from fastapi import APIRouter, BackgroundTasks, Depends, Request
 from pydantic import BaseModel
 from sqlalchemy import func
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlmodel import Session, select
 
 from app.core.security import get_current_admin
@@ -27,19 +28,37 @@ def _persist_visit(
     referrer: Optional[str],
     user_agent: Optional[str],
 ) -> None:
-    """Runs in a BackgroundTask: resolve country then store the visit."""
-    geo = resolve_country(ip)
+    """Persist at most one lifetime visit per hashed IP."""
+    if not ip or not ip_hashed:
+        return
+
     with Session(engine) as session:
-        visit = Visit(
-            path=path or "/",
-            country=geo["country"],
-            country_code=geo["country_code"],
-            city=geo["city"] or None,
-            ip_hash=ip_hashed,
-            referrer=referrer,
-            user_agent=user_agent,
+        # Avoid unnecessary geolocation lookups for existing visitors.
+        existing = session.exec(
+            select(Visit.id).where(Visit.ip_hash == ip_hashed)
+        ).first()
+
+        if existing is not None:
+            return
+
+        geo = resolve_country(ip)
+
+        # The database unique index handles simultaneous requests safely.
+        statement = (
+            pg_insert(Visit)
+            .values(
+                path=path or "/",
+                country=geo["country"],
+                country_code=geo["country_code"],
+                city=geo["city"] or None,
+                ip_hash=ip_hashed,
+                referrer=referrer,
+                user_agent=user_agent,
+            )
+            .on_conflict_do_nothing(index_elements=["ip_hash"])
         )
-        session.add(visit)
+
+        session.exec(statement)
         session.commit()
 
 
@@ -49,13 +68,28 @@ def track(
     request: Request,
     background_tasks: BackgroundTasks,
 ):
-    """Public: record a visit. Country resolution happens in the background."""
+    """Public: record one lifetime visit per IP."""
     ip = client_ip_from_request(request)
+
+    if not ip:
+        return {"status": "ok"}
+
     ip_hashed = hash_ip(ip)
+
+    if not ip_hashed:
+        return {"status": "ok"}
+
     user_agent = request.headers.get("user-agent")
+
     background_tasks.add_task(
-        _persist_visit, payload.path or "/", ip, ip_hashed, payload.referrer, user_agent
+        _persist_visit,
+        payload.path or "/",
+        ip,
+        ip_hashed,
+        payload.referrer,
+        user_agent,
     )
+
     return {"status": "ok"}
 
 
