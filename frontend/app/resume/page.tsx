@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import { useState } from "react";
@@ -34,16 +34,33 @@ export default function ResumePage() {
   const handlePrint = () => {
     const previousFilter = filter;
     const previousZoom = zoomLevel;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
     setFilter("all");
     setZoomLevel(1);
 
     window.setTimeout(() => {
+      if (isMobile) {
+        document.documentElement.classList.add("mobile-resume-print");
+      }
+
+      let cleanedUp = false;
+
+      const cleanup = () => {
+        if (cleanedUp) return;
+        cleanedUp = true;
+
+        document.documentElement.classList.remove("mobile-resume-print");
+        setFilter(previousFilter);
+        setZoomLevel(previousZoom);
+        window.removeEventListener("afterprint", cleanup);
+      };
+
+      window.addEventListener("afterprint", cleanup);
       window.print();
 
-      // Restore the previous screen settings after printing.
-      setFilter(previousFilter);
-      setZoomLevel(previousZoom);
+      // Fallback cleanup for mobile browsers.
+      window.setTimeout(cleanup, 30000);
     }, 300);
   };
 
@@ -226,6 +243,41 @@ export default function ResumePage() {
             margin-top: auto !important;
           }
         }
+
+        /* Mobile-only A4 print correction */
+        @media print {
+          html.mobile-resume-print .print-viewport {
+            display: block !important;
+            width: 210mm !important;
+            min-width: 210mm !important;
+            min-height: 0 !important;
+            height: auto !important;
+            overflow: visible !important;
+            padding: 0 !important;
+            margin: 0 !important;
+          }
+
+          html.mobile-resume-print .print-zoom-wrapper {
+            display: block !important;
+            width: 210mm !important;
+            min-width: 210mm !important;
+            max-width: 210mm !important;
+            margin: 0 !important;
+            transform: none !important;
+          }
+
+          html.mobile-resume-print .print-resume-card {
+            width: 210mm !important;
+            min-width: 210mm !important;
+            max-width: 210mm !important;
+            height: 297mm !important;
+            min-height: 297mm !important;
+            max-height: 297mm !important;
+            box-sizing: border-box !important;
+            margin: 0 !important;
+            transform: none !important;
+          }
+        }
       `}</style>
 
       {/* CONTROL ACTION BAR */}
@@ -313,7 +365,7 @@ export default function ResumePage() {
       </div>
 
       {/* RESUME VIEWPORT */}
-      <div className="w-full flex justify-center items-start overflow-x-auto py-1 md:py-4 min-h-[85vh]">
+      <div className="print-viewport w-full flex justify-center items-start overflow-x-auto py-1 md:py-4 min-h-[85vh]">
 
         {/* ZOOM WRAPPER */}
         <div
